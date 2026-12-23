@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SellerStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -108,5 +109,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function favorites(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();
+    }
+
+    public function isApprovedSeller(): bool
+    {
+        return $this->seller()->where('status', SellerStatus::Approved)->exists();
     }
 }

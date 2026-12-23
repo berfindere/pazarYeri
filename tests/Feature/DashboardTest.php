@@ -1,16 +1,17 @@
 <?php
 
+use App\Models\Seller;
 use App\Models\User;
 
-test('guests are redirected to the login page', function () {
-    $response = $this->get(route('dashboard'));
-    $response->assertRedirect(route('login'));
+test('ziyaretçi giriş sayfasına yönlendirilir', function () {
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
 });
 
-test('authenticated users can visit the dashboard', function () {
-    $user = User::factory()->create();
-    $this->actingAs($user);
-
-    $response = $this->get(route('dashboard'));
-    $response->assertOk();
-});
+test('kullanıcı rolüne ait panele yönlendirilir', function (Closure $user, string $route) {
+    $this->actingAs($user())->get(route('dashboard'))->assertRedirect(route($route));
+})->with([
+    'admin' => [fn () => User::factory()->admin()->create(), 'admin.dashboard'],
+    'onaylı satıcı' => [fn () => Seller::factory()->create()->user, 'seller.dashboard'],
+    'başvurusu bekleyen satıcı' => [fn () => Seller::factory()->pending()->create()->user, 'account.dashboard'],
+    'müşteri' => [fn () => User::factory()->customer()->create(), 'account.dashboard'],
+]);

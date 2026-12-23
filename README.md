@@ -57,6 +57,10 @@ Windows ve macOS'ta PHP ile Composer için en kolay yol [Laravel Herd](https://h
 
    Site <http://localhost:8000> adresinde açılır. Arayüz üzerinde çalışırken `npm run build` yerine ayrı bir terminalde `npm run dev` kullanın.
 
+### E-postalar
+
+Doğrulama ve şifre sıfırlama e-postalarını görmek için [Mailpit](https://mailpit.axllent.org) çalıştırın; gelen kutusu <http://localhost:8025> adresindedir. Mailpit çalışmıyorsa e-postalar `storage/logs/laravel.log` dosyasına yazılır.
+
 ## Örnek hesaplar
 
 Hepsinin şifresi `password`.
@@ -68,6 +72,14 @@ Hepsinin şifresi `password`.
 | Müşteri | `musteri1@example.com` … `musteri20@example.com` |
 
 Örnek veride ayrıca 15 kategori, 10 marka, 100 ürün, 3 kupon ve 3 banner bulunur.
+
+## Roller ve paneller
+
+| Rol | Panel | Koşul |
+| --- | --- | --- |
+| Müşteri | `/hesabim` | Her yeni üye müşteri olur |
+| Satıcı | `/satici` | Mağaza başvurusu onaylanmış olmalı |
+| Admin | `/admin` | Yetkisi olmayan 403 alır |
 
 ## Testler ve kod kontrolü
 

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\Address;
 use App\Models\Seller;
 use App\Models\User;
@@ -19,14 +20,13 @@ class UserSeeder extends Seeder
     {
         User::factory()
             ->create(['name' => 'Admin', 'email' => 'admin@example.com'])
-            ->assignRole('admin');
+            ->assignRole(UserRole::Admin);
 
         foreach (self::STORES as $index => $store) {
             $user = User::factory()->create([
                 'name' => $store.' Yetkilisi',
                 'email' => 'satici'.($index + 1).'@example.com',
             ]);
-            $user->assignRole('seller');
 
             Seller::factory()->for($user)->create([
                 'store_name' => $store,
@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
 
         foreach (range(1, 20) as $number) {
             $user = User::factory()->create(['email' => "musteri{$number}@example.com"]);
-            $user->assignRole('customer');
+            $user->assignRole(UserRole::Customer);
 
             Address::factory()->for($user)->default()->create();
         }
