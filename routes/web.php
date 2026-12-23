@@ -3,31 +3,45 @@
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SearchSuggestionController;
 use App\Http\Controllers\SellerDashboardController;
+use App\Livewire\Account\SellerApplication;
 use App\Livewire\Admin\Categories;
+use App\Livewire\Admin\Sellers;
+use App\Livewire\Seller\ProductEditor;
+use App\Livewire\Seller\Products;
 use App\Livewire\Storefront\CategoryPage;
 use App\Livewire\Storefront\ProductPage;
+use App\Livewire\Storefront\SearchPage;
+use App\Livewire\Storefront\StorePage;
 use Illuminate\Support\Facades\Route;
 
 // Vitrin
 Route::get('/', HomeController::class)->name('home');
 Route::livewire('kategori/{category:slug}', CategoryPage::class)->name('categories.show');
 Route::livewire('urun/{product:slug}', ProductPage::class)->name('products.show');
-Route::view('arama', 'storefront.search')->name('search');
+Route::livewire('magaza/{seller:slug}', StorePage::class)->name('stores.show');
+Route::livewire('arama', SearchPage::class)->name('search');
+Route::get('arama/oneriler', SearchSuggestionController::class)->middleware('throttle:60,1')->name('search.suggestions');
 Route::view('sepet', 'storefront.cart')->name('cart');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardRedirectController::class)->name('dashboard');
     Route::view('hesabim', 'account.dashboard')->name('account.dashboard');
+    Route::livewire('hesabim/satici-basvurusu', SellerApplication::class)->name('seller.apply');
 });
 
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
     Route::livewire('kategoriler', Categories::class)->name('categories');
+    Route::livewire('saticilar', Sellers::class)->name('sellers');
 });
 
 Route::middleware(['auth', 'verified', 'role:seller', 'approved.seller'])->prefix('satici')->name('seller.')->group(function () {
     Route::get('/', SellerDashboardController::class)->name('dashboard');
+    Route::livewire('urunler', Products::class)->name('products');
+    Route::livewire('urunler/yeni', ProductEditor::class)->name('products.create');
+    Route::livewire('urunler/{product}/duzenle', ProductEditor::class)->name('products.edit');
 });
 
 require __DIR__.'/settings.php';
