@@ -84,7 +84,7 @@
                 <p class="mt-6 font-medium text-red-700">Bu ürün şu anda satışta değil.</p>
             @endif
 
-            <p class="mt-6 border-t border-zinc-200 pt-4 text-sm text-zinc-600">Satıcı: <span class="font-medium text-zinc-900">{{ $product->seller->store_name }}</span></p>
+            <p class="mt-6 border-t border-zinc-200 pt-4 text-sm text-zinc-600">Satıcı: <a href="{{ route('stores.show', $product->seller) }}" class="font-medium text-accent underline underline-offset-4">{{ $product->seller->store_name }}</a></p>
         </div>
     </div>
 

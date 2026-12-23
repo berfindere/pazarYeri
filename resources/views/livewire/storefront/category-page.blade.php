@@ -7,18 +7,7 @@
         <flux:breadcrumbs.item>{{ $category->name }}</flux:breadcrumbs.item>
     </flux:breadcrumbs>
 
-    <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-semibold">{{ $category->name }}</h1>
-            <p class="text-sm text-zinc-600">{{ $this->products->total() }} ürün</p>
-        </div>
-
-        <flux:select wire:model.live="sort" aria-label="Sıralama" class="max-w-56">
-            @foreach (\App\Enums\ProductSort::cases() as $option)
-                <flux:select.option :value="$option->value">{{ $option->label() }}</flux:select.option>
-            @endforeach
-        </flux:select>
-    </div>
+    <h1 class="mt-4 text-2xl font-semibold">{{ $category->name }}</h1>
 
     @if ($category->children->isNotEmpty())
         <ul class="mt-4 flex flex-wrap gap-2">
@@ -28,12 +17,5 @@
         </ul>
     @endif
 
-    <div class="mt-6" wire:loading.class="opacity-50">
-        @if ($this->products->isEmpty())
-            <x-empty-state title="Bu kategoride henüz ürün yok">Diğer kategorilere üstteki menüden göz atabilirsiniz.</x-empty-state>
-        @else
-            <x-product-grid :products="$this->products" />
-            <div class="mt-8">{{ $this->products->links() }}</div>
-        @endif
-    </div>
+    @include('livewire.storefront.partials.product-browser')
 </div>
