@@ -24,4 +24,14 @@ test('new users can register', function () {
         ->assertRedirect(route('dashboard', absolute: false));
 
     $this->assertAuthenticated();
+
+    expect(auth()->user()->getRoleNames()->all())->toBe(['customer']);
+});
+
+test('kayıt formu hataları Türkçe görünür', function () {
+    $this->post(route('register.store'), ['email' => 'gecersiz'])->assertSessionHasErrors([
+        'name' => 'Ad alanı zorunludur.',
+        'email' => 'E-posta alanı geçerli bir e-posta adresi olmalıdır.',
+        'password' => 'Şifre alanı zorunludur.',
+    ]);
 });
