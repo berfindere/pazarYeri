@@ -1,0 +1,94 @@
+# PazarYeri
+
+Laravel 13 ile geliştirilen çok satıcılı e-ticaret pazaryeri. Satıcılar mağaza açıp ürün listeler, müşteriler satın alır, platform her satıştan komisyon alır.
+
+**Teknolojiler:** Laravel 13, Livewire 4, Flux, Tailwind CSS, MySQL 8, Pest, spatie/laravel-permission, spatie/laravel-medialibrary
+
+## Gereksinimler
+
+- PHP 8.4.1 veya üzeri (`composer.lock` içindeki paketler 8.3 ile kurulmaz)
+- Composer 2
+- Node.js 22
+- MySQL 8
+
+Windows ve macOS'ta PHP ile Composer için en kolay yol [Laravel Herd](https://herd.laravel.com).
+
+## Kurulum
+
+1. Projeyi indirin:
+
+   ```bash
+   git clone https://github.com/berfindere/pazarYeri.git
+   cd pazarYeri
+   git switch develop
+   ```
+
+2. MySQL'de boş bir veritabanı oluşturun:
+
+   ```sql
+   CREATE DATABASE pazaryeri CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+3. Paketleri kurun ve ayar dosyasını oluşturun:
+
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. `.env` dosyasındaki `DB_USERNAME` ve `DB_PASSWORD` alanlarına kendi MySQL bilgilerinizi yazın.
+
+5. Tabloları ve örnek verileri oluşturun:
+
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+   Bu komut veritabanındaki her şeyi silip baştan kurar.
+
+6. Arayüzü derleyip siteyi açın:
+
+   ```bash
+   npm install
+   npm run build
+   php artisan serve
+   ```
+
+   Site <http://localhost:8000> adresinde açılır. Arayüz üzerinde çalışırken `npm run build` yerine ayrı bir terminalde `npm run dev` kullanın.
+
+## Örnek hesaplar
+
+Hepsinin şifresi `password`.
+
+| Rol | E-posta |
+| --- | --- |
+| Admin | `admin@example.com` |
+| Satıcı | `satici1@example.com` … `satici5@example.com` |
+| Müşteri | `musteri1@example.com` … `musteri20@example.com` |
+
+Örnek veride ayrıca 15 kategori, 10 marka, 100 ürün, 3 kupon ve 3 banner bulunur.
+
+## Testler ve kod kontrolü
+
+```bash
+php artisan test           # Testler (bellekte SQLite kullanır, MySQL'e dokunmaz)
+./vendor/bin/pint          # Kod biçimini düzeltir
+composer types:check       # Larastan
+```
+
+## Veritabanı
+
+ER diyagramı: [docs/er-diyagrami.md](docs/er-diyagrami.md). dbdiagram.io'da açmak için [docs/er-diyagrami.dbml](docs/er-diyagrami.dbml) dosyasının içeriğini oraya yapıştırın.
+
+- Fiyatlar `decimal(10,2)` olarak saklanır.
+- Ürün adı, fiyat ve adres sipariş anında sipariş tablolarına kopyalanır.
+- Stok `product_variants` tablosundadır.
+- Durum alanları veritabanında İngilizce saklanır; Türkçe karşılıkları `app/Enums` içindeki `label()` metotlarındadır.
+
+## Çalışma düzeni
+
+- `main` dalına doğrudan push yapılmaz. Her görev `develop`'tan açılan kendi dalında yapılır: `feature/sepet`, `fix/stok-hatasi`.
+- Dal, Pull Request ile `develop`'a birleşir. Birleştirmeden önce testlerin geçtiği kontrol edilir.
+- Push öncesi `./vendor/bin/pint` çalıştırılır.
+- `.env` dosyası ve API anahtarları GitHub'a yüklenmez.
