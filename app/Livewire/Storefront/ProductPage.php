@@ -4,9 +4,11 @@ namespace App\Livewire\Storefront;
 
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Services\CartService;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
@@ -53,9 +55,20 @@ class ProductPage extends Component
         );
     }
 
-    public function addToCart(): void
+    public function addToCart(CartService $cart): void
     {
-        Flux::toast(text: 'Sepet özelliği yakında açılıyor.');
+        $variant = $this->product->variants()->findOrFail($this->variantId);
+
+        try {
+            $cart->add($variant);
+        } catch (ValidationException $exception) {
+            Flux::toast(variant: 'danger', text: $exception->validator->errors()->first());
+
+            return;
+        }
+
+        $this->dispatch('cart-updated', count: $cart->count());
+        Flux::toast(variant: 'success', text: 'Ürün sepetinize eklendi.');
     }
 
     /**
