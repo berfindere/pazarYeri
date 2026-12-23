@@ -26,6 +26,7 @@
                             @auth
                                 <flux:menu.heading>{{ auth()->user()->name }}</flux:menu.heading>
                                 <flux:menu.item :href="route('dashboard')" icon="squares-2x2">Panelim</flux:menu.item>
+                                <flux:menu.item :href="route('account.favorites')" icon="heart">Favorilerim</flux:menu.item>
                                 <flux:menu.item :href="route('profile.edit')" icon="cog-6-tooth">Ayarlar</flux:menu.item>
                                 <flux:menu.separator />
                                 <form method="POST" action="{{ route('logout') }}">
@@ -39,9 +40,7 @@
                         </flux:menu>
                     </flux:dropdown>
 
-                    <flux:button variant="ghost" icon="shopping-cart" :href="route('cart')">
-                        <span class="max-sm:sr-only">Sepetim</span>
-                    </flux:button>
+                    <x-cart-link />
                 </div>
             </div>
 

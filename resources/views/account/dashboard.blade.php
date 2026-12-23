@@ -4,6 +4,9 @@
 
     <div class="mt-6 flex flex-wrap gap-3">
         <flux:button :href="route('home')" variant="primary">Alışverişe başla</flux:button>
+        <flux:button :href="route('cart')">Sepetim</flux:button>
+        <flux:button :href="route('account.favorites')" wire:navigate>Favorilerim</flux:button>
+        <flux:button :href="route('account.addresses')" wire:navigate>Adreslerim</flux:button>
         <flux:button :href="route('profile.edit')">Bilgilerimi düzenle</flux:button>
     </div>
 </x-layouts::app>

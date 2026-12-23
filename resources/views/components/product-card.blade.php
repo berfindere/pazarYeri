@@ -5,6 +5,8 @@
 <article class="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white hover:border-accent">
     <img src="{{ $product->getFirstMediaUrl('images', 'thumb') }}" alt="" width="400" height="400" loading="lazy" class="aspect-square w-full object-cover">
 
+    <x-favorite-button :$product class="absolute end-2 top-2 z-10" />
+
     <div class="flex flex-1 flex-col gap-1 p-3 sm:p-4">
         @if ($product->brand)
             <p class="text-sm text-zinc-600">{{ $product->brand->name }}</p>

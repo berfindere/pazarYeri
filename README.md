@@ -82,6 +82,12 @@ Hepsinin şifresi `password`.
 | Satıcı | `/satici` | Mağaza başvurusu onaylanmış olmalı |
 | Admin | `/admin` | Yetkisi olmayan 403 alır |
 
+## Sepet kuralları
+
+- Kargo her satıcı için ayrı hesaplanır: 49,90 TL, 300 TL ve üzeri ücretsiz (`config/shop.php`).
+- Misafir sepeti, giriş yapınca üyenin sepetine eklenir.
+- Kupon yalnızca ürün tutarını düşürür. Örnek kuponlar: `HOSGELDIN10` (%10), `INDIRIM50` (500 TL üzeri 50 TL), `ESKIKUPON` (süresi dolmuş).
+
 ## Vitrin adresleri
 
 | Sayfa | Adres |
