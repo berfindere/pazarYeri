@@ -28,6 +28,7 @@
 
                 <flux:sidebar.group heading="Hesap" class="grid">
                     <flux:sidebar.item icon="user" :href="route('account.dashboard')" :current="request()->routeIs('account.dashboard')" wire:navigate>Hesabım</flux:sidebar.item>
+                    <flux:sidebar.item icon="shopping-bag" :href="route('account.orders')" :current="request()->routeIs('account.orders*')" wire:navigate>Siparişlerim</flux:sidebar.item>
                     <flux:sidebar.item icon="heart" :href="route('account.favorites')" :current="request()->routeIs('account.favorites')" wire:navigate>Favorilerim</flux:sidebar.item>
                     <flux:sidebar.item icon="map-pin" :href="route('account.addresses')" :current="request()->routeIs('account.addresses')" wire:navigate>Adreslerim</flux:sidebar.item>
                     @unless (auth()->user()->isApprovedSeller() || auth()->user()->hasRole('admin'))

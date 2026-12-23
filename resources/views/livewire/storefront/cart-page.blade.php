@@ -99,8 +99,7 @@
                     <div class="flex justify-between border-t border-zinc-200 pt-3 text-lg font-semibold"><dt>Toplam</dt><dd><x-kurus :amount="$totals->total" data-test="total" /></dd></div>
                 </dl>
 
-                <flux:button variant="primary" class="mt-5 w-full" disabled>Ödemeye geç</flux:button>
-                <p class="mt-2 text-center text-sm text-zinc-600">Ödeme adımı yakında açılıyor.</p>
+                <flux:button variant="primary" class="mt-5 w-full" :href="route('checkout')" :disabled="$this->summary->items->isEmpty()">Ödemeye geç</flux:button>
             </aside>
         </div>
     @endif

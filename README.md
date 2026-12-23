@@ -88,6 +88,22 @@ Hepsinin şifresi `password`.
 - Misafir sepeti, giriş yapınca üyenin sepetine eklenir.
 - Kupon yalnızca ürün tutarını düşürür. Örnek kuponlar: `HOSGELDIN10` (%10), `INDIRIM50` (500 TL üzeri 50 TL), `ESKIKUPON` (süresi dolmuş).
 
+## Ödeme
+
+`.env` dosyasındaki `PAYMENT_DRIVER` ödeme yöntemini belirler:
+
+- `simulator`: para çekmeyen deneme ekranı. Ödemeyi onaylayıp reddederek akış denenir. Canlı ortamda çalışmaz.
+- `iyzico`: iyzico'nun ödeme sayfası. [Sandbox panelindeki](https://sandbox-merchant.iyzipay.com) **Ayarlar → Firma Ayarları** sayfasından alınan anahtarlar `IYZICO_API_KEY` ve `IYZICO_SECRET_KEY` alanlarına yazılır.
+
+Nasıl çalışır:
+
+1. "Öde" düğmesi sepetin kopyasını `checkout_attempts` tablosuna yazar ve ödeme sayfasını açar. Sipariş henüz yoktur.
+2. Ödeme bitince iyzico müşteriyi `/odeme/donus` adresine gönderir. Sonuç iyzico'dan ayrıca sorulur.
+3. `CreateOrder` tek transaction içinde stoğu kilitleyip düşer, 1 sipariş ve satıcı başına 1 alt sipariş oluşturur, sepeti boşaltır.
+4. Ürün bu sırada tükendiyse sipariş oluşmaz ve ödeme iade edilir.
+
+Sipariş e-postaları kuyruktan gider; göndermek için ayrı bir terminalde `php artisan queue:work` çalıştırın. Yarım kalan ödemeleri kontrol eden zamanlanmış görev `php artisan schedule:work` ile çalışır.
+
 ## Vitrin adresleri
 
 | Sayfa | Adres |

@@ -217,7 +217,7 @@ class CartService
     {
         return CartItem::query()
             ->where('cart_id', $cart?->id)
-            ->with(['variant.product.seller', 'variant.product.media'])
+            ->with(['variant.product.seller', 'variant.product.category', 'variant.product.media'])
             ->orderBy('id')
             ->get();
     }
