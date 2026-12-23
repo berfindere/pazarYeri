@@ -13,11 +13,7 @@
                 </a>
 
                 <form action="{{ route('search') }}" method="GET" role="search" class="order-last w-full sm:order-none sm:w-auto sm:flex-1">
-                    {{-- Hata sayfalarında oturum olmayabildiği için $errors gerektirmeyen düz input kullanılır. --}}
-                    <div class="relative">
-                        <flux:icon.magnifying-glass variant="mini" class="pointer-events-none absolute inset-y-0 start-3 my-auto text-zinc-500" />
-                        <input name="q" type="search" value="{{ request()->string('q') }}" placeholder="Ürün veya marka ara" aria-label="Sitede ara" class="h-10 w-full rounded-lg border border-zinc-300 bg-white ps-10 pe-3 text-sm outline-none placeholder:text-zinc-500 focus-visible:ring-2 focus-visible:ring-accent" />
-                    </div>
+                    <x-search-box />
                 </form>
 
                 <div class="ms-auto flex items-center gap-1">
@@ -59,10 +55,11 @@
         <footer class="border-t border-zinc-200 bg-white">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-zinc-600">
                 <p>© {{ date('Y') }} {{ config('app.name') }}</p>
-                <nav aria-label="Alt menü" class="flex gap-6">
+                <nav aria-label="Alt menü" class="flex flex-wrap gap-6">
                     <a href="{{ route('home') }}" class="hover:text-accent">Ana sayfa</a>
                     <a href="{{ route('dashboard') }}" class="hover:text-accent">Hesabım</a>
                     <a href="{{ route('cart') }}" class="hover:text-accent">Sepetim</a>
+                    <a href="{{ route('seller.apply') }}" class="hover:text-accent">Satıcı ol</a>
                 </nav>
             </div>
         </footer>

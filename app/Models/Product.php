@@ -17,6 +17,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -143,6 +145,45 @@ class Product extends Model implements HasMedia
         $query->whereHas('orderItems', $sold)
             ->withSum(['orderItems as sold_quantity' => $sold], 'quantity')
             ->orderByDesc('sold_quantity');
+    }
+
+    /**
+     * Aranan her kelime ürün adında veya marka adında geçmelidir. Slug sayesinde
+     * "ayakkabi" yazan da "Ayakkabı" ürünlerini bulur.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function matching(Builder $query, string $term): void
+    {
+        $words = Str::of($term)->replace(['%', '_', '\\'], ' ')->squish()->explode(' ')
+            ->filter(fn (string $word): bool => Str::slug($word) !== '');
+
+        if ($words->isEmpty()) {
+            $query->whereRaw('1 = 0');
+        }
+
+        foreach ($words as $word) {
+            $slug = Str::slug($word);
+
+            $query->where(fn (Builder $match) => $match
+                ->whereLike('products.name', "%{$word}%")
+                ->orWhereLike('products.slug', "%{$slug}%")
+                ->orWhereHas('brand', fn (Builder $brand) => $brand->whereLike('slug', "%{$slug}%")));
+        }
+    }
+
+    /**
+     * MySQL FULLTEXT puanına göre en ilgili ürün önce gelir.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function orderByRelevance(Builder $query, string $term): void
+    {
+        if (DB::getDriverName() === 'mysql') {
+            $query->orderByRaw('MATCH (products.name) AGAINST (? IN NATURAL LANGUAGE MODE) DESC', [$term]);
+        }
     }
 
     public function isVisible(): bool

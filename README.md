@@ -89,6 +89,10 @@ Hepsinin şifresi `password`.
 | Ana sayfa | `/` |
 | Kategori | `/kategori/{slug}?sirala=fiyat-artan` |
 | Ürün | `/urun/{slug}` |
+| Arama ve filtre | `/arama?q=ayakkabı&marka=zirve&min=100&max=2500&beden=42&puan=4` |
+| Mağaza | `/magaza/{slug}` |
+
+Satıcı olmak isteyen üye `/hesabim/satici-basvurusu` adresinden başvurur, admin `/admin/saticilar` ekranından onaylar.
 
 Sayfa altındaki Debugbar (`APP_DEBUG=true` iken) sorgu sayısını gösterir. Geliştirme ortamında N+1 sorgu hata verir.
 

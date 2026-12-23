@@ -2,52 +2,44 @@
 
 namespace App\Livewire\Storefront;
 
-use App\Enums\ProductSort;
+use App\Livewire\Concerns\WithProductFilters;
 use App\Models\Category;
 use App\Models\Product;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
-use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 #[Layout('layouts::storefront')]
 class CategoryPage extends Component
 {
-    use WithPagination;
-
-    public const PER_PAGE = 24;
+    use WithProductFilters;
 
     #[Locked]
     public Category $category;
 
-    #[Url(as: 'sirala', except: ProductSort::Newest->value)]
-    public string $sort = ProductSort::Newest->value;
-
-    public function updatedSort(): void
+    /**
+     * Ana kategori sayfasında alt kategorilerin ürünleri de listelenir.
+     */
+    protected function baseQuery(): Builder
     {
-        $this->resetPage('sayfa');
+        return Product::query()
+            ->visible()
+            ->whereIn('category_id', $this->category->children->pluck('id')->push($this->category->id));
     }
 
     /**
-     * Ana kategori sayfasında alt kategorilerin ürünleri de listelenir.
+     * Alt kategoriler sayfanın üstünde bağlantı olarak durur, ayrıca filtre gerekmez.
      *
-     * @return LengthAwarePaginator<int, Product>
+     * @return Collection<int, Category>
      */
     #[Computed]
-    public function products(): LengthAwarePaginator
+    public function categoryOptions(): Collection
     {
-        $sort = ProductSort::tryFrom($this->sort) ?? ProductSort::Newest;
-
-        return Product::query()
-            ->visible()
-            ->forListing()
-            ->whereIn('category_id', $this->category->children->pluck('id')->push($this->category->id))
-            ->tap($sort->apply(...))
-            ->paginate(self::PER_PAGE, pageName: 'sayfa');
+        return new Collection;
     }
 
     public function render(): View
