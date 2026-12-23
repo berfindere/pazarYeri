@@ -22,6 +22,13 @@ class DeleteUserForm extends Component
             'password' => $this->currentPasswordRules(),
         ]);
 
+        // Mağazanın ürünleri ve siparişleri kayıtlarda kalmalıdır.
+        if (Auth::user()->seller()->exists()) {
+            $this->addError('password', 'Mağazanız olduğu için hesabınızı buradan silemezsiniz. Lütfen bizimle iletişime geçin.');
+
+            return;
+        }
+
         tap(Auth::user(), $logout(...))->delete();
 
         $this->redirect('/', navigate: true);

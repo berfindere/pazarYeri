@@ -167,5 +167,8 @@ return [
         'parent_id' => 'Üst kategori',
         'commission_rate' => 'Komisyon oranı',
         'sort' => 'Sıra',
+        'store_name' => 'Mağaza adı',
+        'tax_number' => 'Vergi numarası',
+        'iban' => 'IBAN',
     ],
 ];
