@@ -101,6 +101,7 @@ class CatalogSeeder extends Seeder
                         'brand_id' => $brands->random()->id,
                         'name' => $productName,
                         'slug' => Str::slug($productName),
+                        'created_at' => now()->subDays(fake()->numberBetween(1, 120)),
                         'description' => "{$productName}, {$childName} kategorisinde {$seller->store_name} güvencesiyle satışta.",
                     ]);
 
@@ -108,6 +109,7 @@ class CatalogSeeder extends Seeder
                     $colors = $childName === 'Kitap' ? [null] : fake()->randomElements(self::COLORS, 2);
 
                     $this->createVariants($product, $colors, $child['sizes'], $price);
+                    $this->addImages($product, $category);
                 }
             }
         }
@@ -125,24 +127,44 @@ class CatalogSeeder extends Seeder
     }
 
     /**
+     * Her ürüne kategorisinin örnek çizimlerinden ikisi eklenir.
+     */
+    private function addImages(Product $product, Category $category): void
+    {
+        // Görsel işleme yavaş olduğu için testlerde atlanır.
+        if (app()->runningUnitTests()) {
+            return;
+        }
+
+        foreach (fake()->randomElements([1, 2, 3], 2) as $number) {
+            $product->addMedia(database_path("seeders/images/products/{$category->slug}-{$number}.webp"))
+                ->preservingOriginal()
+                ->toMediaCollection('images');
+        }
+    }
+
+    /**
      * @param  array<int, string|null>  $colors
      * @param  array<int, string|null>  $sizes
      */
     private function createVariants(Product $product, array $colors, array $sizes, int $price): void
     {
-        // Aynı ürünün tüm varyantları aynı fiyattan satılır; yaklaşık üçte biri indirimlidir.
-        $discountPrice = fake()->boolean(33) ? round($price * 0.8, 2) : null;
+        // Ürünlerin yaklaşık üçte biri indirimlidir.
+        $isDiscounted = fake()->boolean(33);
 
         $number = 0;
 
-        foreach ($colors as $color) {
+        foreach ($colors as $index => $color) {
+            // İkinci renk %10 daha pahalıdır; varyant seçilince fiyatın değiştiği görülür.
+            $colorPrice = $index === 0 ? $price : round($price * 1.1);
+
             foreach ($sizes as $size) {
                 ProductVariant::factory()->for($product)->create([
                     'sku' => sprintf('PY-%04d-%02d', $product->id, ++$number),
                     'color' => $color,
                     'size' => $size,
-                    'price' => $price,
-                    'discount_price' => $discountPrice,
+                    'price' => $colorPrice,
+                    'discount_price' => $isDiscounted ? round($colorPrice * 0.8, 2) : null,
                     'stock' => fake()->numberBetween(0, 50),
                 ]);
             }
