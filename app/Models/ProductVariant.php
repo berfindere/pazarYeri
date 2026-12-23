@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $price
+ * @property string|null $discount_price
+ */
 #[Fillable(['product_id', 'sku', 'color', 'size', 'price', 'discount_price', 'stock'])]
 class ProductVariant extends Model
 {
@@ -32,5 +36,13 @@ class ProductVariant extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    /**
+     * Müşterinin ödeyeceği fiyat: varsa indirimli fiyat.
+     */
+    public function currentPrice(): string
+    {
+        return $this->discount_price ?? $this->price;
     }
 }

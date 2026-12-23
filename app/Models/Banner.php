@@ -6,6 +6,7 @@ use Database\Factories\BannerFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['title', 'image', 'url', 'sort', 'is_active'])]
 class Banner extends Model
@@ -22,5 +23,10 @@ class Banner extends Model
             'is_active' => 'boolean',
             'sort' => 'integer',
         ];
+    }
+
+    public function imageUrl(): string
+    {
+        return Storage::disk('public')->url($this->image);
     }
 }
