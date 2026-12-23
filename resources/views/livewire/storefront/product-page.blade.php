@@ -79,7 +79,10 @@
                     @endif
                 </p>
 
-                <flux:button variant="primary" icon="shopping-cart" wire:click="addToCart" :disabled="$this->variant->stock === 0" class="mt-4 w-full sm:w-auto sm:min-w-64">Sepete ekle</flux:button>
+                <div class="mt-4 flex items-center gap-3">
+                    <flux:button variant="primary" icon="shopping-cart" wire:click="addToCart" :disabled="$this->variant->stock === 0" class="w-full sm:w-auto sm:min-w-64">Sepete ekle</flux:button>
+                    <x-favorite-button :$product wire:ignore class="border border-zinc-300" />
+                </div>
             @else
                 <p class="mt-6 font-medium text-red-700">Bu ürün şu anda satışta değil.</p>
             @endif

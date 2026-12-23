@@ -39,4 +39,12 @@ class CartItem extends Model
     {
         return $this->belongsTo(ProductVariant::class, 'variant_id');
     }
+
+    /**
+     * Ürün satışta mı ve stokta mı? variant.product.seller önceden yüklenmiş olmalıdır.
+     */
+    public function isAvailable(): bool
+    {
+        return $this->variant->product?->isVisible() === true && $this->variant->stock > 0;
+    }
 }

@@ -45,4 +45,12 @@ class ProductVariant extends Model
     {
         return $this->discount_price ?? $this->price;
     }
+
+    /**
+     * Örnek: "Siyah / M". Rengi ve bedeni yoksa boştur.
+     */
+    public function label(): string
+    {
+        return collect([$this->color, $this->size])->filter()->join(' / ');
+    }
 }
