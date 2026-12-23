@@ -2,18 +2,31 @@
 
 namespace App\Models;
 
+use App\Enums\PaymentStatus;
 use App\Enums\ProductStatus;
+use App\Enums\SellerStatus;
+use App\Enums\SubOrderStatus;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
+/**
+ * @property ProductStatus $status
+ * @property int $approved_reviews_count forListing() veya loadApprovedReviewStats() ile gelir
+ * @property float|null $approved_reviews_avg
+ */
 #[Fillable(['seller_id', 'category_id', 'brand_id', 'name', 'slug', 'description', 'status'])]
 class Product extends Model implements HasMedia
 {
@@ -82,8 +95,93 @@ class Product extends Model implements HasMedia
         return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 
+    /**
+     * @return HasManyThrough<OrderItem, ProductVariant, $this>
+     */
+    public function orderItems(): HasManyThrough
+    {
+        return $this->hasManyThrough(OrderItem::class, ProductVariant::class, secondKey: 'variant_id');
+    }
+
+    /**
+     * Vitrinde görünen ürünler: ürün aktif ve satıcısı onaylı olmalıdır.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function visible(Builder $query): void
+    {
+        $query->where('products.status', ProductStatus::Active)
+            ->whereHas('seller', fn (Builder $seller) => $seller->where('status', SellerStatus::Approved));
+    }
+
+    /**
+     * Ürün kartının ihtiyaç duyduğu her şeyi önceden yükler (N+1 olmaması için).
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function forListing(Builder $query): void
+    {
+        $query->with(['brand', 'variants', 'media'])
+            ->withCount(['reviews as approved_reviews_count' => fn (Builder $reviews) => $reviews->where('is_approved', true)])
+            ->withAvg(['reviews as approved_reviews_avg' => fn (Builder $reviews) => $reviews->where('is_approved', true)], 'rating');
+    }
+
+    /**
+     * Ödenmiş siparişlerdeki satış adedine göre, en az bir kez satılmış ürünler.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function bestSelling(Builder $query): void
+    {
+        $sold = fn (Builder $items) => $items->whereHas('subOrder', fn (Builder $subOrder) => $subOrder
+            ->whereNotIn('status', [SubOrderStatus::Cancelled, SubOrderStatus::Returned])
+            ->whereHas('order', fn (Builder $order) => $order->where('payment_status', PaymentStatus::Paid)));
+
+        $query->whereHas('orderItems', $sold)
+            ->withSum(['orderItems as sold_quantity' => $sold], 'quantity')
+            ->orderByDesc('sold_quantity');
+    }
+
+    public function isVisible(): bool
+    {
+        return $this->status === ProductStatus::Active
+            && $this->seller->status === SellerStatus::Approved;
+    }
+
+    public function cheapestVariant(): ?ProductVariant
+    {
+        return $this->variants->sortBy(fn (ProductVariant $variant): float => (float) $variant->currentPrice())->first();
+    }
+
+    public function isInStock(): bool
+    {
+        return $this->variants->contains(fn (ProductVariant $variant): bool => $variant->stock > 0);
+    }
+
+    public function loadApprovedReviewStats(): static
+    {
+        $approved = fn (Builder $reviews) => $reviews->where('is_approved', true);
+
+        return $this
+            ->loadCount(['reviews as approved_reviews_count' => $approved])
+            ->loadAvg(['reviews as approved_reviews_avg' => $approved], 'rating');
+    }
+
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('images');
+        $this->addMediaCollection('images')
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp'])
+            ->useFallbackUrl('/images/urun-yok.svg')
+            ->useFallbackUrl('/images/urun-yok.svg', 'thumb')
+            ->useFallbackUrl('/images/urun-yok.svg', 'large');
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('thumb')->nonQueued()->fit(Fit::Crop, 400, 400)->format('webp');
+        $this->addMediaConversion('large')->nonQueued()->fit(Fit::Max, 1000, 1000)->format('webp');
     }
 }

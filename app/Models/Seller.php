@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * @property SellerStatus $status
+ *
  * status ve commission_rate bilerek fillable değildir: bunları yalnızca admin değiştirir.
  */
 #[Fillable(['user_id', 'store_name', 'slug', 'tax_number', 'iban'])]
