@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\SellerStatus;
+use App\Enums\UserRole;
 use App\Models\Seller;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -29,6 +30,14 @@ class SellerFactory extends Factory
             'status' => SellerStatus::Approved,
             'commission_rate' => null,
         ];
+    }
+
+    /**
+     * Mağaza sahibine her zaman satıcı rolü verilir.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(fn (Seller $seller) => $seller->user->assignRole(UserRole::Seller));
     }
 
     public function pending(): static
