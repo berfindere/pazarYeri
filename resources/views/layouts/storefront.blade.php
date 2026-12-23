@@ -26,6 +26,7 @@
                             @auth
                                 <flux:menu.heading>{{ auth()->user()->name }}</flux:menu.heading>
                                 <flux:menu.item :href="route('dashboard')" icon="squares-2x2">Panelim</flux:menu.item>
+                                <flux:menu.item :href="route('account.orders')" icon="shopping-bag">Siparişlerim</flux:menu.item>
                                 <flux:menu.item :href="route('account.favorites')" icon="heart">Favorilerim</flux:menu.item>
                                 <flux:menu.item :href="route('profile.edit')" icon="cog-6-tooth">Ayarlar</flux:menu.item>
                                 <flux:menu.separator />
@@ -58,6 +59,7 @@
                     <a href="{{ route('home') }}" class="hover:text-accent">Ana sayfa</a>
                     <a href="{{ route('dashboard') }}" class="hover:text-accent">Hesabım</a>
                     <a href="{{ route('cart') }}" class="hover:text-accent">Sepetim</a>
+                    <a href="{{ route('contract') }}" class="hover:text-accent">Mesafeli satış sözleşmesi</a>
                     <a href="{{ route('seller.apply') }}" class="hover:text-accent">Satıcı ol</a>
                 </nav>
             </div>

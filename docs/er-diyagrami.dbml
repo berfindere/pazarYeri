@@ -256,12 +256,37 @@ Table reviews {
   updated_at timestamp
 }
 
+Table checkout_attempts {
+  id bigint [pk, increment]
+  idempotency_key char(36) [unique, not null]
+  user_id bigint [not null]
+  coupon_id bigint
+  order_id bigint
+  provider varchar(255) [not null]
+  provider_token varchar(255) [unique]
+  payment_url text
+  status varchar(255) [not null]
+  address json [not null]
+  lines json [not null]
+  seller_shipping json [not null]
+  subtotal decimal(10,2) [not null]
+  discount decimal(10,2) [not null]
+  shipping decimal(10,2) [not null]
+  total decimal(10,2) [not null]
+  error varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+
 Ref: addresses.user_id > users.id
 Ref: cart_items.cart_id > carts.id
 Ref: cart_items.variant_id > product_variants.id
 Ref: carts.coupon_id > coupons.id
 Ref: carts.user_id - users.id
 Ref: categories.parent_id > categories.id
+Ref: checkout_attempts.coupon_id > coupons.id
+Ref: checkout_attempts.order_id > orders.id
+Ref: checkout_attempts.user_id > users.id
 Ref: favorites.product_id > products.id
 Ref: favorites.user_id > users.id
 Ref: order_items.sub_order_id > sub_orders.id
@@ -312,4 +337,5 @@ TableGroup "Sipariş" {
   payments
   returns
   reviews
+  checkout_attempts
 }
