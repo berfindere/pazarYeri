@@ -10,7 +10,7 @@ use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Security settings')]
+#[Title('Güvenlik ayarları')]
 class Security extends Component
 {
     use PasswordValidationRules;
