@@ -3,12 +3,20 @@
 namespace App\Models;
 
 use App\Enums\CouponType;
+use Carbon\CarbonInterface;
 use Database\Factories\CouponFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property CouponType $type
+ * @property string $value
+ * @property string $min_total
+ * @property CarbonInterface|null $starts_at
+ * @property CarbonInterface|null $ends_at
+ */
 #[Fillable(['code', 'type', 'value', 'min_total', 'starts_at', 'ends_at', 'usage_limit'])]
 class Coupon extends Model
 {
