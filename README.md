@@ -35,6 +35,7 @@ Windows ve macOS'ta PHP ile Composer için en kolay yol [Laravel Herd](https://h
    composer install
    cp .env.example .env
    php artisan key:generate
+   php artisan storage:link
    ```
 
 4. `.env` dosyasındaki `DB_USERNAME` ve `DB_PASSWORD` alanlarına kendi MySQL bilgilerinizi yazın.
@@ -45,7 +46,7 @@ Windows ve macOS'ta PHP ile Composer için en kolay yol [Laravel Herd](https://h
    php artisan migrate:fresh --seed
    ```
 
-   Bu komut veritabanındaki her şeyi silip baştan kurar.
+   Bu komut veritabanındaki her şeyi silip baştan kurar. Örnek ürün görselleri de işlendiği için yarım dakika kadar sürer.
 
 6. Arayüzü derleyip siteyi açın:
 
@@ -71,7 +72,7 @@ Hepsinin şifresi `password`.
 | Satıcı | `satici1@example.com` … `satici5@example.com` |
 | Müşteri | `musteri1@example.com` … `musteri20@example.com` |
 
-Örnek veride ayrıca 15 kategori, 10 marka, 100 ürün, 3 kupon ve 3 banner bulunur.
+Örnek veride ayrıca 15 kategori, 10 marka, 100 ürün, 80 sipariş, ürün yorumları, 3 kupon ve 3 banner bulunur. Ürün görselleri kategoriye göre hazırlanmış çizimlerdir.
 
 ## Roller ve paneller
 
@@ -80,6 +81,16 @@ Hepsinin şifresi `password`.
 | Müşteri | `/hesabim` | Her yeni üye müşteri olur |
 | Satıcı | `/satici` | Mağaza başvurusu onaylanmış olmalı |
 | Admin | `/admin` | Yetkisi olmayan 403 alır |
+
+## Vitrin adresleri
+
+| Sayfa | Adres |
+| --- | --- |
+| Ana sayfa | `/` |
+| Kategori | `/kategori/{slug}?sirala=fiyat-artan` |
+| Ürün | `/urun/{slug}` |
+
+Sayfa altındaki Debugbar (`APP_DEBUG=true` iken) sorgu sayısını gösterir. Geliştirme ortamında N+1 sorgu hata verir.
 
 ## Testler ve kod kontrolü
 
