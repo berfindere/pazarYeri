@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
+/**
+ * @property array{title: string, city: string, district: string, full_address: string} $address
+ * @property PaymentStatus $payment_status
+ */
 #[Fillable(['user_id', 'coupon_id', 'order_number', 'address', 'subtotal', 'discount', 'shipping', 'total', 'payment_status'])]
 class Order extends Model
 {
