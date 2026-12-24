@@ -10,7 +10,7 @@
                 <div class="flex items-center gap-2">
                     <h2 class="font-semibold">{{ $address->title }}</h2>
                     @if ($address->is_default)
-                        <flux:badge size="sm" color="teal">Varsayılan</flux:badge>
+                        <flux:badge size="sm" color="green">Varsayılan</flux:badge>
                     @endif
                 </div>
                 <p class="mt-2 text-sm text-zinc-700">{{ $address->full_address }}</p>

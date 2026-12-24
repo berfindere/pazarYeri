@@ -7,9 +7,8 @@
     <body class="flex min-h-screen flex-col bg-zinc-50 text-zinc-900 antialiased">
         <header class="sticky top-0 z-20 border-b border-zinc-200 bg-white">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 text-xl font-semibold text-accent">
-                    <x-app-logo-icon class="size-8" />
-                    {{ config('app.name') }}
+                <a href="{{ route('home') }}" aria-label="{{ config('app.name') }}" class="flex">
+                    <x-app-logo class="text-2xl" />
                 </a>
 
                 <form action="{{ route('search') }}" method="GET" role="search" class="order-last w-full sm:order-none sm:w-auto sm:flex-1">

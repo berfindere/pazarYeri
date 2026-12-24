@@ -12,8 +12,8 @@
 
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     @forelse ($this->addresses as $address)
-                        <label wire:key="address-{{ $address->id }}" class="flex cursor-pointer gap-3 rounded-lg border border-zinc-300 p-4 has-checked:border-accent has-checked:bg-teal-50">
-                            <input type="radio" wire:model="addressId" name="address" value="{{ $address->id }}" class="mt-1 accent-teal-700">
+                        <label wire:key="address-{{ $address->id }}" class="flex cursor-pointer gap-3 rounded-lg border border-zinc-300 p-4 has-checked:border-accent has-checked:bg-green-50">
+                            <input type="radio" wire:model="addressId" name="address" value="{{ $address->id }}" class="mt-1 accent-green-700">
                             <span class="text-sm">
                                 <span class="font-semibold">{{ $address->title }}</span>
                                 <span class="block text-zinc-700">{{ $address->full_address }}</span>
