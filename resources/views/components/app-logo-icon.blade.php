@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" {{ $attributes }}>
-    {{-- Pazar tezgâhı: tente ve tezgâh --}}
-    <path fill="currentColor" d="M4 3h16l2 6a3 3 0 0 1-5 2.2A3.4 3.4 0 0 1 12 11.2a3.4 3.4 0 0 1-5 0A3 3 0 0 1 2 9l2-6Z" />
-    <path fill="currentColor" d="M4 13.6c1.1.2 2.2 0 3.1-.5 1.5.9 3.4.9 4.9 0 1.5.9 3.4.9 4.9 0 .9.5 2 .7 3.1.5V20a1 1 0 0 1-1 1h-4v-4.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5a1 1 0 0 1-1-1v-6.4Z" />
+{{-- Karpuz dilimi ve Diyarbakır surları. Surlar yazı rengini alır, koyu zeminde de görünür. --}}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 10 60 52" fill="none" aria-hidden="true" {{ $attributes }}>
+    <path fill="currentColor" d="M8 30V13h7v5h5v-5h7v5h10v-5h7v5h5v-5h7v17H37v-4a5 5 0 0 0-10 0v4Z" />
+    <path fill="#15803d" d="M3 30h58a29 29 0 0 1-58 0Z" />
+    <path fill="#f0fdf4" d="M7.5 30h49a24.5 24.5 0 0 1-49 0Z" />
+    <path fill="#d62839" d="M11 30h42a21 21 0 0 1-42 0Z" />
+    <g fill="#1c1917">
+        <ellipse cx="22" cy="36" rx="1.9" ry="3" transform="rotate(14 22 36)" />
+        <ellipse cx="32" cy="42" rx="1.9" ry="3" />
+        <ellipse cx="42" cy="36" rx="1.9" ry="3" transform="rotate(-14 42 36)" />
+    </g>
 </svg>

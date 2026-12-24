@@ -23,9 +23,12 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-teal-700);
-    --color-accent-content: var(--color-teal-700);
+    --color-accent: var(--color-green-700);
+    --color-accent-content: var(--color-green-700);
     --color-accent-foreground: var(--color-white);
+
+    /* Logodaki karpuz kırmızısı: indirimli fiyat */
+    --color-sale: #d62839;
 }
 
 @layer base {

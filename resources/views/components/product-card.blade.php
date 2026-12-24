@@ -20,7 +20,7 @@
 
         <p class="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
             @if ($variant && $product->isInStock())
-                <x-money :amount="$variant->currentPrice()" class="font-semibold text-accent" />
+                <x-price :$variant />
                 @if ($variant->discount_price)
                     <s class="text-sm text-zinc-500"><x-money :amount="$variant->price" /></s>
                 @endif

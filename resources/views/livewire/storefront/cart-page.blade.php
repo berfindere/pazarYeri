@@ -94,7 +94,7 @@
                     <div class="flex justify-between"><dt>Ara toplam</dt><dd><x-kurus :amount="$totals->subtotal" data-test="subtotal" /></dd></div>
                     <div class="flex justify-between"><dt>Kargo</dt><dd><x-kurus :amount="$totals->shipping" data-test="shipping" /></dd></div>
                     @if ($totals->discount > 0)
-                        <div class="flex justify-between text-teal-700"><dt>Kupon indirimi</dt><dd>-<x-kurus :amount="$totals->discount" data-test="discount" /></dd></div>
+                        <div class="flex justify-between text-green-700"><dt>Kupon indirimi</dt><dd>-<x-kurus :amount="$totals->discount" data-test="discount" /></dd></div>
                     @endif
                     <div class="flex justify-between border-t border-zinc-200 pt-3 text-lg font-semibold"><dt>Toplam</dt><dd><x-kurus :amount="$totals->total" data-test="total" /></dd></div>
                 </dl>
