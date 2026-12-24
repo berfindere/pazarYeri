@@ -61,7 +61,7 @@ class Order extends Model
      */
     public function subOrders(): HasMany
     {
-        return $this->hasMany(SubOrder::class);
+        return $this->hasMany(SubOrder::class)->chaperone();
     }
 
     /**

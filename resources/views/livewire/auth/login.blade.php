@@ -33,7 +33,7 @@
                     viewable
                 />
 
-                @if (Route::has('password.request'))
+                @if (Route::has('password.request') && config('mail.default') !== 'log')
                     <flux:link class="absolute top-0 text-sm end-0" :href="route('password.request')" wire:navigate>
                         {{ __('Forgot your password?') }}
                     </flux:link>
