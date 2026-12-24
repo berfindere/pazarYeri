@@ -12,7 +12,7 @@
             @foreach ($categories as $category)
                 <a href="{{ route('categories.show', $category) }}" class="rounded-xl border border-zinc-200 bg-white p-4 hover:border-accent sm:p-5">
                     <span class="font-semibold">{{ $category->name }}</span>
-                    <span class="mt-1 block text-sm text-zinc-600">{{ $category->children_count }} alt kategori</span>
+                    <span class="mt-1 block text-sm text-zinc-600">{{ $category->children->count() }} alt kategori</span>
                 </a>
             @endforeach
         </div>

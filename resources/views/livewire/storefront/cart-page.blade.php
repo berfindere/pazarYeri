@@ -33,7 +33,7 @@
                             @foreach ($items as $item)
                                 @php($variant = $item->variant)
                                 <li wire:key="item-{{ $item->id }}" class="grid grid-cols-[5rem_1fr] gap-4 p-4 sm:grid-cols-[5rem_1fr_auto_7rem_auto] sm:items-center">
-                                    <img src="{{ $variant->product->getFirstMediaUrl('images', 'thumb') }}" alt="" class="size-20 rounded-lg object-cover">
+                                    <img src="{{ $variant->product->thumbUrl() }}" alt="" class="size-20 rounded-lg object-cover">
                                     <div>
                                         <a href="{{ route('products.show', $variant->product) }}" class="font-medium hover:text-accent">{{ $variant->product->name }}</a>
                                         <p class="text-sm text-zinc-600">{{ $variant->label() }}</p>
