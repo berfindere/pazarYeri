@@ -14,7 +14,7 @@
                 <section class="rounded-xl border border-zinc-200" aria-label="{{ $subOrder->seller->store_name }} gönderisi">
                     <header class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3">
                         <h2 class="text-sm font-medium">Satıcı: {{ $subOrder->seller->store_name }}</h2>
-                        <flux:badge size="sm">{{ $subOrder->status->label() }}</flux:badge>
+                        <flux:badge size="sm" :color="$subOrder->status->color()">{{ $subOrder->status->label() }}</flux:badge>
                     </header>
                     <ul class="divide-y divide-zinc-200">
                         @foreach ($subOrder->items as $item)
@@ -23,6 +23,12 @@
                                 <div class="flex-1">
                                     <p class="font-medium">{{ $item->product_name }}</p>
                                     <p class="text-sm text-zinc-600">{{ $item->quantity }} x <x-money :amount="$item->price" /></p>
+                                    <div class="mt-2 flex flex-wrap items-center gap-3">
+                                        @if ($item->variant?->product && auth()->user()->can('review', $item))
+                                            <flux:button size="xs" :href="route('products.show', $item->variant->product).'#yorumlar'">Değerlendir</flux:button>
+                                        @endif
+                                        <livewire:account.return-item :$item :key="'return-'.$item->id" />
+                                    </div>
                                 </div>
                                 <x-money :amount="$item->price * $item->quantity" class="font-semibold" />
                             </li>

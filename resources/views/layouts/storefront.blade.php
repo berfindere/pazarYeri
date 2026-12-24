@@ -41,6 +41,7 @@
                         </flux:menu>
                     </flux:dropdown>
 
+                    <x-notification-link />
                     <x-cart-link />
                 </div>
             </div>

@@ -21,7 +21,7 @@ class OrderController extends Controller
         Gate::authorize('view', $order);
 
         return view('account.orders.show', [
-            'order' => $order->load(['coupon', 'subOrders.seller', 'subOrders.items.variant.product.media']),
+            'order' => $order->load(['coupon', 'subOrders.seller', 'subOrders.items.variant.product.media', 'subOrders.items.returnRequest', 'subOrders.items.review']),
         ]);
     }
 }
