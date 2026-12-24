@@ -39,3 +39,6 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 /storage/debugbar
+/public/css/filament
+/public/js/filament
+/public/fonts/filament

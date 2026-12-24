@@ -23,7 +23,7 @@ enum UserRole: string
     public function homeRoute(): string
     {
         return match ($this) {
-            self::Admin => 'admin.dashboard',
+            self::Admin => 'filament.admin.pages.dashboard',
             self::Seller => 'seller.dashboard',
             self::Customer => 'account.dashboard',
         };

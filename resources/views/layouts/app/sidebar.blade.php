@@ -13,10 +13,7 @@
             <flux:sidebar.nav>
                 @role('admin')
                     <flux:sidebar.group heading="Yönetim" class="grid">
-                        <flux:sidebar.item icon="home" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>Panel</flux:sidebar.item>
-                        <flux:sidebar.item icon="tag" :href="route('admin.categories')" :current="request()->routeIs('admin.categories')" wire:navigate>Kategoriler</flux:sidebar.item>
-                        <flux:sidebar.item icon="building-storefront" :href="route('admin.sellers')" :current="request()->routeIs('admin.sellers')" wire:navigate>Satıcılar</flux:sidebar.item>
-                        <flux:sidebar.item icon="star" :href="route('admin.reviews')" :current="request()->routeIs('admin.reviews')" wire:navigate>Yorumlar</flux:sidebar.item>
+                        <flux:sidebar.item icon="home" :href="route('filament.admin.pages.dashboard')">Yönetim paneli</flux:sidebar.item>
                     </flux:sidebar.group>
                 @endrole
 

@@ -1,16 +1,19 @@
 <?php
 
 use App\Enums\SellerStatus;
+use App\Filament\Resources\Sellers\Pages\ManageSellers;
 use App\Livewire\Account\SellerApplication;
-use App\Livewire\Admin\Sellers;
 use App\Livewire\Settings\DeleteUserForm;
 use App\Models\Seller;
 use App\Models\User;
+use App\Notifications\SellerApplicationReviewed;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 
 const VALID_IBAN = 'TR33 0006 1005 1978 6457 8413 26';
 
-test('müşteri başvurur, admin onaylayınca satıcı paneli açılır', function () {
+test('müşteri başvurur, admin onaylayınca satıcı paneli açılır ve e-posta gider', function () {
+    Notification::fake();
     $user = User::factory()->customer()->create();
     Seller::factory()->create(['slug' => 'ornek-magaza']);
 
@@ -27,7 +30,8 @@ test('müşteri başvurur, admin onaylayınca satıcı paneli açılır', functi
 
     $this->actingAs($user)->get('/satici')->assertForbidden();
 
-    Livewire::actingAs(User::factory()->admin()->create())->test(Sellers::class)->call('approve', $seller->id);
+    Livewire::actingAs(User::factory()->admin()->create())->test(ManageSellers::class)->callTableAction('approve', $seller);
+    Notification::assertSentTo($user, SellerApplicationReviewed::class);
 
     $this->actingAs($user->fresh())->get('/satici')->assertOk();
 });
@@ -57,7 +61,7 @@ test('bekleyen veya onaylı satıcı yeniden başvuramaz, reddedilen başvurabil
 });
 
 test('admin olmayan satıcı onaylayamaz', function () {
-    Livewire::actingAs(Seller::factory()->create()->user)->test(Sellers::class)->assertForbidden();
+    Livewire::actingAs(Seller::factory()->create()->user)->test(ManageSellers::class)->assertForbidden();
 });
 
 test('mağazası olan kullanıcı hesabını silemez', function () {

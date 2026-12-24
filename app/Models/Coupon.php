@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $min_total
  * @property CarbonInterface|null $starts_at
  * @property CarbonInterface|null $ends_at
+ * @property int|null $paid_orders_count admin listesindeki withCount ile gelir
  */
 #[Fillable(['code', 'type', 'value', 'min_total', 'starts_at', 'ends_at', 'usage_limit'])]
 class Coupon extends Model
