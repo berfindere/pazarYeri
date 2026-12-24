@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property PaymentStatus $status
+ * @property string $amount
+ * @property string $refunded_amount
+ */
 #[Fillable(['order_id', 'provider', 'transaction_id', 'amount', 'status', 'raw_response'])]
 class Payment extends Model
 {
@@ -17,6 +22,7 @@ class Payment extends Model
 
     protected $attributes = [
         'status' => 'pending',
+        'refunded_amount' => 0,
     ];
 
     /**
@@ -26,6 +32,7 @@ class Payment extends Model
     {
         return [
             'amount' => 'decimal:2',
+            'refunded_amount' => 'decimal:2',
             'status' => PaymentStatus::class,
             'raw_response' => 'array',
         ];

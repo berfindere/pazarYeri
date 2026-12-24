@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Money;
 use Database\Factories\OrderItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['sub_order_id', 'variant_id', 'product_name', 'price', 'quantity'])]
+#[Fillable(['sub_order_id', 'variant_id', 'product_name', 'price', 'quantity', 'commission_amount'])]
 class OrderItem extends Model
 {
     /** @use HasFactory<OrderItemFactory> */
@@ -23,6 +24,7 @@ class OrderItem extends Model
         return [
             'price' => 'decimal:2',
             'quantity' => 'integer',
+            'commission_amount' => 'decimal:2',
         ];
     }
 
@@ -56,5 +58,10 @@ class OrderItem extends Model
     public function review(): HasOne
     {
         return $this->hasOne(Review::class);
+    }
+
+    public function totalInKurus(): int
+    {
+        return Money::toKurus($this->price) * $this->quantity;
     }
 }

@@ -22,7 +22,7 @@ class OrderFactory extends Factory
         return [
             'user_id' => User::factory(),
             'coupon_id' => null,
-            'order_number' => 'PY'.fake()->unique()->numerify('##########'),
+            'order_number' => 'AG'.fake()->unique()->numerify('##########'),
             'address' => [
                 'title' => 'Ev',
                 'city' => 'İstanbul',

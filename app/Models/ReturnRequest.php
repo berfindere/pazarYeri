@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property ReturnStatus $status
+ *
  * "Return" PHP'de ayrılmış kelime olduğu için model adı ReturnRequest, tablo adı returns.
  */
 #[Fillable(['order_item_id', 'reason', 'refund_amount'])]
