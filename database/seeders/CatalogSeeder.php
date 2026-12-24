@@ -83,6 +83,9 @@ class CatalogSeeder extends Seeder
             'slug' => Str::slug($name),
         ]));
 
+        // Örnek görseller kuyruk beklemeden işlensin.
+        config(['media-library.queue_connection_name' => 'sync']);
+
         $sort = 0;
 
         foreach (self::CATALOG as $parentName => $group) {

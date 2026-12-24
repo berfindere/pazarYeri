@@ -13,7 +13,7 @@
         <ul class="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
             @foreach ($subOrder->items as $item)
                 <li class="flex items-center gap-4 p-4">
-                    <img src="{{ $item->variant?->product?->getFirstMediaUrl('images', 'thumb') ?: '/images/urun-yok.svg' }}" alt="" class="size-16 rounded-lg object-cover">
+                    <img src="{{ $item->variant?->product?->thumbUrl() ?: '/images/urun-yok.svg' }}" alt="" class="size-16 rounded-lg object-cover">
                     <div class="flex-1">
                         <p class="font-medium">{{ $item->product_name }}</p>
                         <p class="text-sm text-zinc-600">{{ $item->quantity }} x <x-money :amount="$item->price" /></p>
