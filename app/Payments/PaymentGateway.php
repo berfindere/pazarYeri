@@ -3,6 +3,7 @@
 namespace App\Payments;
 
 use App\Models\CheckoutAttempt;
+use App\Models\Payment;
 
 interface PaymentGateway
 {
@@ -23,7 +24,14 @@ interface PaymentGateway
     public function result(CheckoutAttempt $attempt): PaymentResult;
 
     /**
-     * Ödemenin tamamını iade eder.
+     * Siparişe dönüşmeyen ödemenin tamamını iade eder.
      */
     public function refund(CheckoutAttempt $attempt, PaymentResult $payment): bool;
+
+    /**
+     * Sipariş ödemesinin bir kısmını iade eder (iptal ve iadeler).
+     *
+     * @param  int  $amount  kuruş
+     */
+    public function refundPartially(Payment $payment, int $amount): bool;
 }

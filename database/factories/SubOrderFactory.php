@@ -30,6 +30,6 @@ class SubOrderFactory extends Factory
 
     public function delivered(): static
     {
-        return $this->state(['status' => SubOrderStatus::Delivered]);
+        return $this->state(['status' => SubOrderStatus::Delivered, 'delivered_at' => now()]);
     }
 }

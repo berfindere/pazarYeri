@@ -56,3 +56,8 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* Tablo telefonda sayfayı genişletmesin, kendi içinde yana kaysın. */
+ui-table-scroll-area {
+    display: block;
+}

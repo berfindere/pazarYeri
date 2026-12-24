@@ -3,12 +3,14 @@
 namespace App\Payments;
 
 use App\Models\CheckoutAttempt;
+use App\Models\Payment;
 use App\Support\Money;
 use Illuminate\Support\Str;
 use Iyzipay\ApiResource;
 use Iyzipay\Curl;
 use Iyzipay\DefaultHttpClient;
 use Iyzipay\Model\Address;
+use Iyzipay\Model\AmountBaseRefund;
 use Iyzipay\Model\BasketItem;
 use Iyzipay\Model\BasketItemType;
 use Iyzipay\Model\Buyer;
@@ -19,6 +21,7 @@ use Iyzipay\Model\Currency;
 use Iyzipay\Model\Locale;
 use Iyzipay\Model\PaymentGroup;
 use Iyzipay\Options;
+use Iyzipay\Request\AmountBaseRefundRequest;
 use Iyzipay\Request\CreateCancelRequest;
 use Iyzipay\Request\CreateCheckoutFormInitializeRequest;
 use Iyzipay\Request\RetrieveCheckoutFormRequest;
@@ -108,6 +111,26 @@ class IyzicoGateway implements PaymentGateway
         $request->setIp('127.0.0.1');
 
         return Cancel::create($request, $this->options())->getStatus() === 'success';
+    }
+
+    public function refundPartially(Payment $payment, int $amount): bool
+    {
+        $request = new AmountBaseRefundRequest;
+        $request->setLocale(Locale::TR);
+        $request->setConversationId((string) $payment->id);
+        $request->setPaymentId((string) $payment->transaction_id);
+        $request->setPrice((float) Money::toDecimal($amount));
+        $request->setIp('127.0.0.1');
+
+        $response = AmountBaseRefund::create($request, $this->options());
+
+        if ($response->getStatus() !== 'success') {
+            report(new PaymentException("iyzico iadeyi kabul etmedi: {$response->getErrorCode()} {$response->getErrorMessage()}"));
+
+            return false;
+        }
+
+        return true;
     }
 
     private function options(): Options

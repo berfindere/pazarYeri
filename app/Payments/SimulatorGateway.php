@@ -3,6 +3,7 @@
 namespace App\Payments;
 
 use App\Models\CheckoutAttempt;
+use App\Models\Payment;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
@@ -33,6 +34,11 @@ class SimulatorGateway implements PaymentGateway
     }
 
     public function refund(CheckoutAttempt $attempt, PaymentResult $payment): bool
+    {
+        return true;
+    }
+
+    public function refundPartially(Payment $payment, int $amount): bool
     {
         return true;
     }

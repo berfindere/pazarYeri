@@ -10,6 +10,7 @@ use App\Models\CheckoutAttempt;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use App\Notifications\OrderPlaced;
+use App\Notifications\SellerOrderReceived;
 use App\Payments\PaymentResult;
 use App\Services\CommissionCalculator;
 use App\Support\Money;
@@ -96,7 +97,7 @@ class CreateOrder
         $order = Order::query()->create([
             'user_id' => $attempt->user_id,
             'coupon_id' => $attempt->coupon_id,
-            'order_number' => 'PY'.now()->format('ymd').Str::upper(Str::random(8)),
+            'order_number' => 'AG'.now()->format('ymd').Str::upper(Str::random(8)),
             'address' => $attempt->address,
             'subtotal' => $attempt->subtotal,
             'discount' => $attempt->discount,
@@ -107,23 +108,25 @@ class CreateOrder
 
         // Her satıcı için bir alt sipariş
         foreach ($lines->groupBy('seller_id') as $sellerId => $sellerLines) {
-            $amount = fn (array $line): int => Money::toKurus($line['price']) * $line['quantity'];
-
-            $subOrder = $order->subOrders()->create([
-                'seller_id' => $sellerId,
-                'subtotal' => Money::toDecimal($sellerLines->sum($amount)),
-                'shipping' => $attempt->seller_shipping[$sellerId],
-                'commission_amount' => Money::toDecimal($sellerLines->sum(
-                    fn (array $line): int => $this->commission->calculate($amount($line), $line['commission_rate'])
-                )),
-            ]);
-
-            $subOrder->items()->createMany($sellerLines->map(fn (array $line): array => [
+            $items = $sellerLines->map(fn (array $line): array => [
                 'variant_id' => $line['variant_id'],
                 'product_name' => $line['product_name'],
                 'price' => $line['price'],
                 'quantity' => $line['quantity'],
-            ])->all());
+                'commission_amount' => Money::toDecimal(
+                    $this->commission->calculate(Money::toKurus($line['price']) * $line['quantity'], $line['commission_rate'])
+                ),
+            ]);
+
+            $subOrder = $order->subOrders()->create([
+                'seller_id' => $sellerId,
+                'subtotal' => Money::toDecimal($items->sum(fn (array $item): int => Money::toKurus($item['price']) * $item['quantity'])),
+                'shipping' => $attempt->seller_shipping[$sellerId],
+                'commission_amount' => Money::toDecimal($items->sum(fn (array $item): int => Money::toKurus($item['commission_amount']))),
+            ]);
+
+            $subOrder->items()->createMany($items->all());
+            $subOrder->seller->user->notify(new SellerOrderReceived($subOrder));
         }
 
         return $order;
