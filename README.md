@@ -140,10 +140,13 @@ Sayfa altındaki Debugbar (`APP_DEBUG=true` iken) sorgu sayısını gösterir. G
 
 Yazım hataları düzeltilir: "ayakabı" yazan ayakkabıları görür (`app/Services/ProductSearch.php`). Arama Laravel Scout üzerinden Meilisearch'e de taşınabilir: `composer require meilisearch/meilisearch-php`, `.env` içinde `SCOUT_DRIVER=meilisearch`, `MEILISEARCH_HOST` ve `MEILISEARCH_KEY`, ardından `php artisan scout:import "App\Models\Product"`. Meilisearch ile henüz denenmedi.
 
-## API ve performans
+## Belgeler
 
+- [Kullanım kılavuzu](docs/kullanim-kilavuzu.md)
+- [ER diyagramı](docs/er-diyagrami.md)
 - REST API: [docs/api.md](docs/api.md), Postman koleksiyonu: [docs/algotur.postman_collection.json](docs/algotur.postman_collection.json)
 - Performans raporu: [docs/performans.md](docs/performans.md)
+- [Test çıktısı](docs/test-ciktisi.png)
 
 ## Canlı yayın (Railway)
 
