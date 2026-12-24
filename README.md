@@ -4,6 +4,8 @@ Laravel 13 ile geliştirilen çok satıcılı e-ticaret pazaryeri. Satıcılar m
 
 **Teknolojiler:** Laravel 13, Livewire 4, Flux, Filament 5, Tailwind CSS, MySQL 8, Pest, spatie/laravel-permission, spatie/laravel-medialibrary
 
+**Canlı site:** https://pazaryeri-production-132254eb.up.railway.app
+
 ## Gereksinimler
 
 - PHP 8.4.1 veya üzeri (`composer.lock` içindeki paketler 8.3 ile kurulmaz)
@@ -142,6 +144,7 @@ Yazım hataları düzeltilir: "ayakabı" yazan ayakkabıları görür (`app/Serv
 
 ## Belgeler
 
+- [Proje raporu (PDF)](docs/proje-raporu.pdf)
 - [Kullanım kılavuzu](docs/kullanim-kilavuzu.md)
 - [ER diyagramı](docs/er-diyagrami.md)
 - REST API: [docs/api.md](docs/api.md), Postman koleksiyonu: [docs/algotur.postman_collection.json](docs/algotur.postman_collection.json)
