@@ -35,7 +35,10 @@ class UserSeeder extends Seeder
         }
 
         foreach (range(1, 20) as $number) {
-            $user = User::factory()->create(['email' => "musteri{$number}@example.com"]);
+            $user = User::factory()->create([
+                'email' => "musteri{$number}@example.com",
+                'created_at' => now()->subDays(60 + $number),
+            ]);
             $user->assignRole(UserRole::Customer);
 
             Address::factory()->for($user)->default()->create();

@@ -1,7 +1,7 @@
 <?php
 
 use App\Enums\SubOrderStatus;
-use App\Livewire\Admin\Reviews;
+use App\Filament\Resources\Reviews\Pages\ManageReviews;
 use App\Livewire\Storefront\ProductReviews;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -14,7 +14,7 @@ use Livewire\Livewire;
 
 beforeEach(function () {
     $this->product = Product::factory()->has(ProductVariant::factory(), 'variants')->create();
-    $this->customer = User::factory()->customer()->create(['name' => 'Ayşe Nur Yılmaz']);
+    $this->customer = User::factory()->customer()->create(['name' => 'Ayşe Nur Yalnızcabu']);
     $this->subOrder = SubOrder::factory()->for(Order::factory()->paid()->for($this->customer))->delivered()->create();
     OrderItem::factory()->for($this->subOrder)->create(['variant_id' => $this->product->variants->sole()->id]);
 });
@@ -43,11 +43,11 @@ test('yorum admin onayından sonra görünür ve ortalamaya girer', function () 
         ->assertDontSee('nasıl buldunuz')
         ->assertDontSee('Çok kullanışlı');
 
-    Livewire::actingAs(User::factory()->admin()->create())->test(Reviews::class)->call('approve', Review::sole()->id);
+    Livewire::actingAs(User::factory()->admin()->create())->test(ManageReviews::class)->callTableAction('approve', Review::sole());
 
-    $this->get(route('products.show', $this->product))->assertSee('Çok kullanışlı')->assertSee('Ayşe Nur Y.')->assertDontSee('Yılmaz')->assertSee('4,0');
+    $this->get(route('products.show', $this->product))->assertSee('Çok kullanışlı')->assertSee('Ayşe Nur Y.')->assertDontSee('Yalnızcabu')->assertSee('4,0');
 });
 
 test('admin olmayan yorum onaylayamaz', function () {
-    Livewire::actingAs($this->customer)->test(Reviews::class)->assertForbidden();
+    Livewire::actingAs($this->customer)->test(ManageReviews::class)->assertForbidden();
 });

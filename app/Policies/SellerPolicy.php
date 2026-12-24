@@ -26,4 +26,9 @@ class SellerPolicy
     {
         return $user->hasRole(UserRole::Admin);
     }
+
+    public function update(User $user, Seller $seller): bool
+    {
+        return $user->hasRole(UserRole::Admin);
+    }
 }

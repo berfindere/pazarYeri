@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\FavoriteController;
@@ -11,9 +10,6 @@ use App\Http\Controllers\SearchSuggestionController;
 use App\Http\Controllers\SellerDashboardController;
 use App\Livewire\Account\Addresses;
 use App\Livewire\Account\SellerApplication;
-use App\Livewire\Admin\Categories;
-use App\Livewire\Admin\Reviews;
-use App\Livewire\Admin\Sellers;
 use App\Livewire\Seller\OrderDetail;
 use App\Livewire\Seller\Orders;
 use App\Livewire\Seller\ProductEditor;
@@ -64,12 +60,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('hesabim/satici-basvurusu', SellerApplication::class)->name('seller.apply');
 });
 
-Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', AdminDashboardController::class)->name('dashboard');
-    Route::livewire('kategoriler', Categories::class)->name('categories');
-    Route::livewire('saticilar', Sellers::class)->name('sellers');
-    Route::livewire('yorumlar', Reviews::class)->name('reviews');
-});
+// Yönetim paneli (/admin) Filament ile gelir: App\Providers\Filament\AdminPanelProvider
 
 Route::middleware(['auth', 'verified', 'role:seller', 'approved.seller'])->prefix('satici')->name('seller.')->group(function () {
     Route::get('/', SellerDashboardController::class)->name('dashboard');

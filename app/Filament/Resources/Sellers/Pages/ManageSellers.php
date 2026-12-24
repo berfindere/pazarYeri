@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Filament\Resources\Sellers\Pages;
+
+use App\Filament\Resources\Sellers\SellerResource;
+use Filament\Resources\Pages\ManageRecords;
+
+class ManageSellers extends ManageRecords
+{
+    protected static string $resource = SellerResource::class;
+}
