@@ -1,7 +1,11 @@
 <x-layouts::app :title="'Sipariş '.$order->order_number">
     @if (session('order-placed'))
         <flux:callout variant="success" icon="check-circle" class="mb-6" heading="Siparişiniz alındı">
-            <flux:callout.text>Teşekkürler! Sipariş özeti {{ $order->user?->email }} adresine gönderilecek.</flux:callout.text>
+            <flux:callout.text>
+                Teşekkürler!
+                {{-- E-posta gönderemeyen sunucuda bunu vaat etmeyiz. --}}
+                @if (config('mail.default') !== 'log') Sipariş özeti {{ $order->user?->email }} adresine gönderilecek. @endif
+            </flux:callout.text>
         </flux:callout>
     @endif
 
