@@ -18,7 +18,7 @@
     x-on:mouseleave="play()"
     x-on:focusin="pause()"
     aria-label="Kampanyalar"
-    class="relative overflow-hidden rounded-2xl bg-teal-900"
+    class="relative overflow-hidden rounded-2xl bg-green-900"
 >
     <div class="grid">
         @foreach ($banners as $banner)

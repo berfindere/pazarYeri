@@ -19,7 +19,7 @@ class InitialsAvatarProvider implements AvatarProvider
             ->take(2)->map(fn (string $word): string => Str::upper(Str::substr($word, 0, 1)))->join(''));
 
         return 'data:image/svg+xml;base64,'.base64_encode(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0f766e"/>'
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#15803d"/>'
             ."<text x=\"20\" y=\"26\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#fff\">{$initials}</text></svg>"
         );
     }

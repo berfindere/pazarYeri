@@ -39,7 +39,7 @@
 
             @if ($this->variant)
                 <p class="mt-4 flex flex-wrap items-baseline gap-3" aria-live="polite">
-                    <x-money :amount="$this->variant->currentPrice()" class="text-3xl font-semibold text-accent" data-test="price" />
+                    <x-price :variant="$this->variant" class="text-3xl" data-test="price" />
                     @if ($this->variant->discount_price)
                         <s class="text-zinc-500"><x-money :amount="$this->variant->price" /></s>
                     @endif
@@ -50,7 +50,7 @@
                         <legend class="text-sm font-medium">Renk: {{ $this->variant->color }}</legend>
                         <div class="mt-2 flex flex-wrap gap-2">
                             @foreach ($this->colors as $color)
-                                <button type="button" wire:key="color-{{ $color }}" wire:click="selectColor(@js($color))" aria-pressed="{{ $color === $this->variant->color ? 'true' : 'false' }}" class="min-h-10 cursor-pointer rounded-lg border border-zinc-300 bg-white px-4 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-teal-50 aria-pressed:font-semibold">{{ $color }}</button>
+                                <button type="button" wire:key="color-{{ $color }}" wire:click="selectColor(@js($color))" aria-pressed="{{ $color === $this->variant->color ? 'true' : 'false' }}" class="min-h-10 cursor-pointer rounded-lg border border-zinc-300 bg-white px-4 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-green-50 aria-pressed:font-semibold">{{ $color }}</button>
                             @endforeach
                         </div>
                     </fieldset>
@@ -61,7 +61,7 @@
                         <legend class="text-sm font-medium">Beden: {{ $this->variant->size }}</legend>
                         <div class="mt-2 flex flex-wrap gap-2">
                             @foreach ($this->sizes as $option)
-                                <button type="button" wire:key="size-{{ $option->id }}" wire:click="selectSize(@js($option->size))" aria-pressed="{{ $option->is($this->variant) ? 'true' : 'false' }}" @class(['min-h-10 min-w-12 cursor-pointer rounded-lg border border-zinc-300 bg-white px-4 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-teal-50 aria-pressed:font-semibold', 'text-zinc-500 line-through' => $option->stock === 0])>
+                                <button type="button" wire:key="size-{{ $option->id }}" wire:click="selectSize(@js($option->size))" aria-pressed="{{ $option->is($this->variant) ? 'true' : 'false' }}" @class(['min-h-10 min-w-12 cursor-pointer rounded-lg border border-zinc-300 bg-white px-4 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-green-50 aria-pressed:font-semibold', 'text-zinc-500 line-through' => $option->stock === 0])>
                                     {{ $option->size }}@if ($option->stock === 0)<span class="sr-only"> (stokta yok)</span>@endif
                                 </button>
                             @endforeach
@@ -75,7 +75,7 @@
                     @elseif ($this->variant->stock <= 5)
                         <span class="font-medium text-amber-700">Son {{ $this->variant->stock }} ürün</span>
                     @else
-                        <span class="font-medium text-teal-700">Stokta var</span>
+                        <span class="font-medium text-green-700">Stokta var</span>
                     @endif
                 </p>
 

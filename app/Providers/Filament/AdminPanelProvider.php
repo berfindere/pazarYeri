@@ -14,6 +14,8 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\View\View;
+use Illuminate\View\ComponentAttributeBag;
 
 /**
  * Yönetim paneli. Ayrı giriş sayfası yoktur; sitenin girişi ve admin rolü kullanılır.
@@ -27,7 +29,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName(config('app.name'))
-            ->colors(['primary' => Color::Teal])
+            ->brandLogo(fn (): View => view('components.app-logo', ['attributes' => new ComponentAttributeBag(['class' => 'text-xl'])]))
+            ->colors(['primary' => Color::Green])
             ->darkMode(false)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->navigationGroups(['Satış', 'Katalog', 'Kullanıcılar', 'Vitrin'])
