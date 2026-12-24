@@ -60,4 +60,6 @@ select:focus[data-flux-control] {
 /* Tablo telefonda sayfayı genişletmesin, kendi içinde yana kaysın. */
 ui-table-scroll-area {
     display: block;
+    /* sr-only öğeler mutlak konumludur; konum burada başlamazsa sayfayı taşırırlar. */
+    position: relative;
 }
