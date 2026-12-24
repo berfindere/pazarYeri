@@ -2,7 +2,7 @@
 
 Laravel 13 ile geliştirilen çok satıcılı e-ticaret pazaryeri. Satıcılar mağaza açıp ürün listeler, müşteriler satın alır, platform her satıştan komisyon alır.
 
-**Teknolojiler:** Laravel 13, Livewire 4, Flux, Tailwind CSS, MySQL 8, Pest, spatie/laravel-permission, spatie/laravel-medialibrary
+**Teknolojiler:** Laravel 13, Livewire 4, Flux, Filament 5, Tailwind CSS, MySQL 8, Pest, spatie/laravel-permission, spatie/laravel-medialibrary
 
 ## Gereksinimler
 
@@ -113,6 +113,15 @@ Onay bekliyor → Hazırlanıyor → Kargoya verildi → Teslim edildi. Satıcı
 - **Yorum:** yalnızca ürünü teslim alan müşteri yazabilir, admin `/admin/yorumlar` ekranından yayınlar.
 - **Bildirim:** her durum değişikliği müşteriye e-posta ve site içi bildirim olarak gider.
 
+## Admin paneli ve raporlar
+
+`/admin` paneli Filament ile hazırlandı (`app/Filament`). Kullanıcı, satıcı, kategori, marka, ürün, sipariş, hakediş, kupon, banner ve yorumlar buradan yönetilir; siparişler Excel veya CSV olarak indirilir.
+
+- **Ciro:** ödenmiş siparişlerin toplamıdır (`app/Services/Reports/SalesReport.php`).
+- **Komisyon:** satıcıya özel oran varsa o, yoksa kategorinin oranı uygulanır ve sipariş anında kaydedilir.
+- **Satıcı kazancı:** teslim edilen ürünlerden hesaplanır, iade edilenler düşülür.
+- **Hakediş:** her ayın 15'inde geçen ay için kendiliğinden oluşur. Elle oluşturmak için `php artisan payouts:generate 2026-11`.
+
 ## Vitrin adresleri
 
 | Sayfa | Adres |
@@ -123,7 +132,7 @@ Onay bekliyor → Hazırlanıyor → Kargoya verildi → Teslim edildi. Satıcı
 | Arama ve filtre | `/arama?q=ayakkabı&marka=zirve&min=100&max=2500&beden=42&puan=4` |
 | Mağaza | `/magaza/{slug}` |
 
-Satıcı olmak isteyen üye `/hesabim/satici-basvurusu` adresinden başvurur, admin `/admin/saticilar` ekranından onaylar.
+Satıcı olmak isteyen üye `/hesabim/satici-basvurusu` adresinden başvurur, admin `/admin/saticilar` ekranından onaylar ve satıcıya e-posta gider.
 
 Sayfa altındaki Debugbar (`APP_DEBUG=true` iken) sorgu sayısını gösterir. Geliştirme ortamında N+1 sorgu hata verir.
 
