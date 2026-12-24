@@ -12,7 +12,7 @@ test('müşteri yönetim ve satıcı panellerinde 403 alır', function (string $
         ->get($url)
         ->assertForbidden()
         ->assertSee('Bu sayfaya erişim yetkiniz yok');
-})->with(['/admin', '/admin/kategoriler', '/satici']);
+})->with(['/admin', '/admin/kategoriler', '/admin/siparisler', '/satici']);
 
 test('satıcı yönetim panelinde 403 alır', function () {
     $this->actingAs(Seller::factory()->create()->user)->get('/admin')->assertForbidden();
