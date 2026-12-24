@@ -55,6 +55,11 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         ];
     }
 
+    public function hasVerifiedEmail(): bool
+    {
+        return ! config('shop.email_verification') || $this->email_verified_at !== null;
+    }
+
     /**
      * Get the user's initials
      */
