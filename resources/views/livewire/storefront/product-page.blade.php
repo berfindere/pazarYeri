@@ -97,4 +97,6 @@
             <p class="mt-3 leading-relaxed whitespace-pre-line text-zinc-700">{{ $product->description }}</p>
         </section>
     @endif
+
+    <livewire:storefront.product-reviews :$product />
 </div>

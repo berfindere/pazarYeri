@@ -22,4 +22,35 @@ enum SubOrderStatus: string
             self::Returned => 'İade',
         };
     }
+
+    /**
+     * Bu durumdan geçilebilecek durumlar. Burada olmayan her geçiş geçersizdir.
+     *
+     * @return array<int, self>
+     */
+    public function nextStatuses(): array
+    {
+        return match ($this) {
+            self::Pending => [self::Preparing, self::Cancelled],
+            self::Preparing => [self::Shipped, self::Cancelled],
+            self::Shipped => [self::Delivered],
+            self::Delivered => [self::Returned],
+            self::Cancelled, self::Returned => [],
+        };
+    }
+
+    public function canTransitionTo(self $status): bool
+    {
+        return in_array($status, $this->nextStatuses(), true);
+    }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::Pending => 'amber',
+            self::Preparing, self::Shipped => 'blue',
+            self::Delivered => 'green',
+            self::Cancelled, self::Returned => 'zinc',
+        };
+    }
 }

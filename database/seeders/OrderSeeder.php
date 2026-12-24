@@ -70,7 +70,7 @@ class OrderSeeder extends Seeder
             'created_at' => $date,
         ]);
 
-        Payment::factory()->for($order)->create(['amount' => $order->total, 'status' => PaymentStatus::Paid, 'created_at' => $date]);
+        Payment::factory()->for($order)->create(['provider' => 'simulator', 'amount' => $order->total, 'status' => PaymentStatus::Paid, 'created_at' => $date]);
 
         foreach ($groups as $sellerId => $items) {
             $status = $this->statusFor($date);
@@ -80,8 +80,8 @@ class OrderSeeder extends Seeder
                 'status' => $status,
                 'subtotal' => $this->total($items, $quantities),
                 'shipping' => $shipping[$sellerId],
-                'commission_amount' => round($items->sum(fn (ProductVariant $variant): float => $variant->currentPrice() * $quantities[$variant->id]
-                    * ($variant->product->seller->commission_rate ?? $variant->product->category->commission_rate) / 100), 2),
+                'commission_amount' => $items->sum(fn (ProductVariant $variant): float => $this->commission($variant, $quantities[$variant->id])),
+                'delivered_at' => $status === SubOrderStatus::Delivered ? $date->addDays(5) : null,
                 'cargo_company' => in_array($status, [SubOrderStatus::Shipped, SubOrderStatus::Delivered]) ? 'Örnek Kargo' : null,
                 'tracking_number' => in_array($status, [SubOrderStatus::Shipped, SubOrderStatus::Delivered]) ? fake()->numerify('############') : null,
                 'created_at' => $date,
@@ -93,6 +93,7 @@ class OrderSeeder extends Seeder
                     'product_name' => $variant->product->name,
                     'price' => $variant->currentPrice(),
                     'quantity' => $quantities[$variant->id],
+                    'commission_amount' => $this->commission($variant, $quantities[$variant->id]),
                     'created_at' => $date,
                 ]);
 
@@ -118,6 +119,13 @@ class OrderSeeder extends Seeder
     private function total(Collection $items, SupportCollection $quantities): float
     {
         return $items->sum(fn (ProductVariant $variant): float => (float) $variant->currentPrice() * $quantities[$variant->id]);
+    }
+
+    private function commission(ProductVariant $variant, int $quantity): float
+    {
+        $rate = $variant->product->seller->commission_rate ?? $variant->product->category->commission_rate;
+
+        return round((float) $variant->currentPrice() * $quantity * (float) $rate / 100, 2);
     }
 
     private function statusFor(CarbonInterface $date): SubOrderStatus

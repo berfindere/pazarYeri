@@ -16,6 +16,7 @@
                         <flux:sidebar.item icon="home" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>Panel</flux:sidebar.item>
                         <flux:sidebar.item icon="tag" :href="route('admin.categories')" :current="request()->routeIs('admin.categories')" wire:navigate>Kategoriler</flux:sidebar.item>
                         <flux:sidebar.item icon="building-storefront" :href="route('admin.sellers')" :current="request()->routeIs('admin.sellers')" wire:navigate>Satıcılar</flux:sidebar.item>
+                        <flux:sidebar.item icon="star" :href="route('admin.reviews')" :current="request()->routeIs('admin.reviews')" wire:navigate>Yorumlar</flux:sidebar.item>
                     </flux:sidebar.group>
                 @endrole
 
@@ -23,11 +24,14 @@
                     <flux:sidebar.group heading="Mağazam" class="grid">
                         <flux:sidebar.item icon="building-storefront" :href="route('seller.dashboard')" :current="request()->routeIs('seller.dashboard')" wire:navigate>Satıcı paneli</flux:sidebar.item>
                         <flux:sidebar.item icon="cube" :href="route('seller.products')" :current="request()->routeIs('seller.products*')" wire:navigate>Ürünlerim</flux:sidebar.item>
+                        <flux:sidebar.item icon="truck" :href="route('seller.orders')" :current="request()->routeIs('seller.orders*')" wire:navigate>Siparişler</flux:sidebar.item>
+                        <flux:sidebar.item icon="arrow-uturn-left" :href="route('seller.returns')" :current="request()->routeIs('seller.returns')" wire:navigate>İade talepleri</flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
 
                 <flux:sidebar.group heading="Hesap" class="grid">
                     <flux:sidebar.item icon="user" :href="route('account.dashboard')" :current="request()->routeIs('account.dashboard')" wire:navigate>Hesabım</flux:sidebar.item>
+                    <flux:sidebar.item icon="bell" :href="route('account.notifications')" :current="request()->routeIs('account.notifications')" :badge="auth()->user()->unreadNotifications()->count() ?: null" wire:navigate>Bildirimler</flux:sidebar.item>
                     <flux:sidebar.item icon="shopping-bag" :href="route('account.orders')" :current="request()->routeIs('account.orders*')" wire:navigate>Siparişlerim</flux:sidebar.item>
                     <flux:sidebar.item icon="heart" :href="route('account.favorites')" :current="request()->routeIs('account.favorites')" wire:navigate>Favorilerim</flux:sidebar.item>
                     <flux:sidebar.item icon="map-pin" :href="route('account.addresses')" :current="request()->routeIs('account.addresses')" wire:navigate>Adreslerim</flux:sidebar.item>
