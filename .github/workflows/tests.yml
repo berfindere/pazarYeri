@@ -90,5 +90,6 @@ jobs:
           css=$(grep -o 'https://algotur.example/build/[^"]*css' /tmp/home | head -1)
           for url in "$image" "$css"; do echo "$url"; curl -fs -o /dev/null "localhost:8080${url#https://algotur.example}"; done
           curl -fs -H 'Accept: application/json' -d 'email=musteri1@example.com&password=DenemeSifre1&device_name=ci' localhost:8080/api/v1/auth/login | grep -q token
-          docker exec site sh -c 'ps aux' | grep -E 'queue:work|schedule:work|frankenphp'
+          docker top site | tee /tmp/top
+          for process in queue:work schedule:work 'frankenphp run'; do grep -q "$process" /tmp/top; done
           docker stats --no-stream
