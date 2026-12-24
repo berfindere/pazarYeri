@@ -1,4 +1,4 @@
-# PazarYeri
+# AlGötür
 
 Laravel 13 ile geliştirilen çok satıcılı e-ticaret pazaryeri. Satıcılar mağaza açıp ürün listeler, müşteriler satın alır, platform her satıştan komisyon alır.
 
@@ -103,6 +103,15 @@ Nasıl çalışır:
 4. Ürün bu sırada tükendiyse sipariş oluşmaz ve ödeme iade edilir.
 
 Sipariş e-postaları kuyruktan gider; göndermek için ayrı bir terminalde `php artisan queue:work` çalıştırın. Yarım kalan ödemeleri kontrol eden zamanlanmış görev `php artisan schedule:work` ile çalışır.
+
+## Sipariş yaşam döngüsü
+
+Onay bekliyor → Hazırlanıyor → Kargoya verildi → Teslim edildi. Satıcı, kargoya vermeden önce siparişi iptal edebilir. Geçerli geçişler `app/Enums/SubOrderStatus.php` içindedir, diğerleri reddedilir.
+
+- **İptal:** ürünler stoğa döner, satıcının ürün ve kargo tutarı iade edilir.
+- **İade:** müşteri teslimden sonraki 14 gün içinde talep açar, satıcı sonuçlandırır. Kargo ücreti iade edilmez, kupon indirimi ürünün payı kadar düşülür.
+- **Yorum:** yalnızca ürünü teslim alan müşteri yazabilir, admin `/admin/yorumlar` ekranından yayınlar.
+- **Bildirim:** her durum değişikliği müşteriye e-posta ve site içi bildirim olarak gider.
 
 ## Vitrin adresleri
 
