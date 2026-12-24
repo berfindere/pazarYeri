@@ -20,7 +20,7 @@
                 <flux:table.row :key="$product->id">
                     <flux:table.cell variant="strong">
                         <div class="flex items-center gap-3">
-                            <img src="{{ $product->getFirstMediaUrl('images', 'thumb') }}" alt="" class="size-12 rounded-lg object-cover">
+                            <img src="{{ $product->thumbUrl() }}" alt="" class="size-12 rounded-lg object-cover">
                             {{ $product->name }}
                         </div>
                     </flux:table.cell>

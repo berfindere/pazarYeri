@@ -110,5 +110,5 @@ test('ürün sayısı artınca sorgu sayısı artmaz', function (string $url) {
     $withTwo = $countQueries();
     $products(8);
 
-    expect($countQueries())->toBe($withTwo)->toBeLessThan(15);
+    expect($countQueries())->toBeLessThanOrEqual($withTwo)->and($withTwo)->toBeLessThan(15);
 })->with(['/', '/kategori/deneme']);

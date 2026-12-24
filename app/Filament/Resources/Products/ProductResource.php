@@ -56,7 +56,7 @@ class ProductResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('image')->label('')->state(fn (Product $record): string => $record->getFirstMediaUrl('images', 'thumb'))->square(),
+                ImageColumn::make('image')->label('')->state(fn (Product $record): string => $record->thumbUrl())->square(),
                 TextColumn::make('name')->label('Ad')->searchable()->sortable()->wrap(),
                 TextColumn::make('seller.store_name')->label('Satıcı')->searchable(),
                 TextColumn::make('category.name')->label('Kategori'),

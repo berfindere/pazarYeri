@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -33,7 +34,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class Product extends Model implements HasMedia
 {
     /** @use HasFactory<ProductFactory> */
-    use HasFactory, InteractsWithMedia, SoftDeletes;
+    use HasFactory, InteractsWithMedia, Searchable, SoftDeletes;
 
     protected $attributes = [
         'status' => 'passive',
@@ -211,6 +212,35 @@ class Product extends Model implements HasMedia
             ->loadAvg(['reviews as approved_reviews_avg' => $approved], 'rating');
     }
 
+    /**
+     * Arama motoruna (Meilisearch) gönderilen alanlar.
+     *
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return ['id' => $this->id, 'name' => $this->name, 'slug' => $this->slug, 'brand' => $this->brand?->name];
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        $this->loadMissing(['seller', 'brand']);
+
+        return $this->isVisible();
+    }
+
+    /**
+     * Küçük resim kuyrukta üretilir; hazır olana kadar özgün görsel gösterilir.
+     */
+    public function thumbUrl(): string
+    {
+        $image = $this->getFirstMedia('images');
+
+        return $image === null
+            ? asset('images/urun-yok.svg')
+            : url($image->hasGeneratedConversion('thumb') ? $image->getUrl('thumb') : $image->getUrl());
+    }
+
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('images')
@@ -222,7 +252,7 @@ class Product extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->nonQueued()->fit(Fit::Crop, 400, 400)->format('webp');
-        $this->addMediaConversion('large')->nonQueued()->fit(Fit::Max, 1000, 1000)->format('webp');
+        $this->addMediaConversion('thumb')->queued()->fit(Fit::Crop, 400, 400)->format('webp');
+        $this->addMediaConversion('large')->queued()->fit(Fit::Max, 1000, 1000)->format('webp');
     }
 }

@@ -3,7 +3,7 @@
 @php($variant = $product->cheapestVariant())
 
 <article class="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white hover:border-accent">
-    <img src="{{ $product->getFirstMediaUrl('images', 'thumb') }}" alt="" width="400" height="400" loading="lazy" class="aspect-square w-full object-cover">
+    <img src="{{ $product->thumbUrl() }}" alt="" width="400" height="400" loading="lazy" class="aspect-square w-full object-cover">
 
     <x-favorite-button :$product class="absolute end-2 top-2 z-10" />
 

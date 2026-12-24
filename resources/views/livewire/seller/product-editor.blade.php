@@ -56,7 +56,7 @@
             <ul class="mt-4 flex flex-wrap gap-3">
                 @foreach ($product?->getMedia('images') ?? [] as $image)
                     <li wire:key="media-{{ $image->id }}" class="relative">
-                        <img src="{{ $image->getUrl('thumb') }}" alt="{{ $loop->iteration }}. ürün görseli" class="size-28 rounded-lg border border-zinc-200 object-cover">
+                        <img src="{{ $image->hasGeneratedConversion('thumb') ? $image->getUrl('thumb') : $image->getUrl() }}" alt="{{ $loop->iteration }}. ürün görseli" class="size-28 rounded-lg border border-zinc-200 object-cover">
                         <flux:button size="xs" icon="x-mark" wire:click="deleteImage({{ $image->id }})" wire:confirm="Bu görsel silinsin mi?" aria-label="{{ $loop->iteration }}. görseli sil" class="absolute! end-1 top-1" />
                     </li>
                 @endforeach

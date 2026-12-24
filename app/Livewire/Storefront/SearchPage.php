@@ -5,12 +5,17 @@ namespace App\Livewire\Storefront;
 use App\Enums\ProductSort;
 use App\Livewire\Concerns\WithProductFilters;
 use App\Models\Product;
+use App\Services\ProductSearch;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
+/**
+ * @property-read string $correctedTerm
+ */
 #[Layout('layouts::storefront')]
 class SearchPage extends Component
 {
@@ -23,7 +28,7 @@ class SearchPage extends Component
     {
         return Product::query()
             ->visible()
-            ->when(trim($this->term) !== '', fn (Builder $query) => $query->matching($this->term));
+            ->when(trim($this->term) !== '', fn (Builder $query) => app(ProductSearch::class)->apply($query, $this->term));
     }
 
     /**
@@ -32,10 +37,16 @@ class SearchPage extends Component
     protected function applySort(Builder $query): void
     {
         if ($this->sort === '' && trim($this->term) !== '') {
-            $query->orderByRelevance($this->term);
+            $query->orderByRelevance($this->correctedTerm);
         }
 
         (ProductSort::tryFrom($this->sort) ?? ProductSort::Newest)->apply($query);
+    }
+
+    #[Computed]
+    public function correctedTerm(): string
+    {
+        return trim($this->term) === '' ? '' : app(ProductSearch::class)->correct($this->term);
     }
 
     public function render(): View

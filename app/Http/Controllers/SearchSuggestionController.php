@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Product;
+use App\Services\ProductSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -15,13 +16,15 @@ class SearchSuggestionController extends Controller
 {
     private const MIN_LENGTH = 2;
 
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(Request $request, ProductSearch $search): JsonResponse
     {
         $term = $request->string('q')->trim()->limit(100, '')->toString();
 
         if (Str::length($term) < self::MIN_LENGTH) {
             return response()->json([]);
         }
+
+        $term = $search->correct($term);
 
         $brands = Brand::query()
             ->whereLike('slug', Str::slug($term).'%')

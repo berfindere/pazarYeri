@@ -13,7 +13,7 @@
         <div x-data="{ active: 0 }" wire:ignore>
             <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
                 @forelse ($images as $image)
-                    <img src="{{ $image->getUrl('large') }}" alt="{{ $product->name }}, {{ $loop->iteration }}. görsel" x-show="active === {{ $loop->index }}" @if (! $loop->first) x-cloak @endif class="aspect-square w-full object-contain">
+                    <img src="{{ $image->hasGeneratedConversion('large') ? $image->getUrl('large') : $image->getUrl() }}" alt="{{ $product->name }}, {{ $loop->iteration }}. görsel" x-show="active === {{ $loop->index }}" @if (! $loop->first) x-cloak @endif class="aspect-square w-full object-contain">
                 @empty
                     <img src="{{ $product->getFirstMediaUrl('images', 'large') }}" alt="Bu ürünün görseli yok" class="aspect-square w-full">
                 @endforelse
@@ -23,7 +23,7 @@
                 <div class="mt-3 flex flex-wrap gap-3">
                     @foreach ($images as $image)
                         <button type="button" x-on:click="active = {{ $loop->index }}" x-bind:aria-current="active === {{ $loop->index }}" aria-label="{{ $loop->iteration }}. görseli göster" class="size-20 cursor-pointer overflow-hidden rounded-lg border-2 border-zinc-200 aria-[current=true]:border-accent">
-                            <img src="{{ $image->getUrl('thumb') }}" alt="" class="size-full object-cover">
+                            <img src="{{ $image->hasGeneratedConversion('thumb') ? $image->getUrl('thumb') : $image->getUrl() }}" alt="" class="size-full object-cover">
                         </button>
                     @endforeach
                 </div>
