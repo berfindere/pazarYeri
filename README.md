@@ -102,7 +102,7 @@ Nasıl çalışır:
 3. `CreateOrder` tek transaction içinde stoğu kilitleyip düşer, 1 sipariş ve satıcı başına 1 alt sipariş oluşturur, sepeti boşaltır.
 4. Ürün bu sırada tükendiyse sipariş oluşmaz ve ödeme iade edilir.
 
-Sipariş e-postaları kuyruktan gider; göndermek için ayrı bir terminalde `php artisan queue:work` çalıştırın. Yarım kalan ödemeleri kontrol eden zamanlanmış görev `php artisan schedule:work` ile çalışır.
+E-postalar, görsel küçültme ve hakediş raporu kuyrukta çalışır; işlenmeleri için ayrı bir terminalde `php artisan queue:work` çalıştırın. Yarım kalan ödemeleri kontrol eden zamanlanmış görev `php artisan schedule:work` ile çalışır.
 
 ## Sipariş yaşam döngüsü
 
@@ -135,6 +135,15 @@ Onay bekliyor → Hazırlanıyor → Kargoya verildi → Teslim edildi. Satıcı
 Satıcı olmak isteyen üye `/hesabim/satici-basvurusu` adresinden başvurur, admin `/admin/saticilar` ekranından onaylar ve satıcıya e-posta gider.
 
 Sayfa altındaki Debugbar (`APP_DEBUG=true` iken) sorgu sayısını gösterir. Geliştirme ortamında N+1 sorgu hata verir.
+
+## Arama
+
+Yazım hataları düzeltilir: "ayakabı" yazan ayakkabıları görür (`app/Services/ProductSearch.php`). Arama Laravel Scout üzerinden Meilisearch'e de taşınabilir: `composer require meilisearch/meilisearch-php`, `.env` içinde `SCOUT_DRIVER=meilisearch`, `MEILISEARCH_HOST` ve `MEILISEARCH_KEY`, ardından `php artisan scout:import "App\Models\Product"`. Meilisearch ile henüz denenmedi.
+
+## API ve performans
+
+- REST API: [docs/api.md](docs/api.md), Postman koleksiyonu: [docs/algotur.postman_collection.json](docs/algotur.postman_collection.json)
+- Performans raporu: [docs/performans.md](docs/performans.md)
 
 ## Testler ve kod kontrolü
 
