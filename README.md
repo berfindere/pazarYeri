@@ -145,6 +145,23 @@ Yazım hataları düzeltilir: "ayakabı" yazan ayakkabıları görür (`app/Serv
 - REST API: [docs/api.md](docs/api.md), Postman koleksiyonu: [docs/algotur.postman_collection.json](docs/algotur.postman_collection.json)
 - Performans raporu: [docs/performans.md](docs/performans.md)
 
+## Canlı yayın (Railway)
+
+Site, kuyruk işçisi ve zamanlanmış görevler `Dockerfile` ile tek kapta çalışır. İlk açılışta tablolar kurulur ve örnek veri yüklenir.
+
+1. Railway'de bir **MySQL** ve bu depodan (`main` dalı) bir servis oluşturun.
+2. Servise `/app/storage/app` adresine bağlı bir **Volume** ekleyin. Görseller ve uygulama anahtarı burada durur.
+3. Servise bir alan adı üretin (port `8080`).
+4. Değişkenleri girin:
+
+| Değişken | Değer |
+| --- | --- |
+| `DB_URL` | `${{MySQL.MYSQL_URL}}` |
+| `DEMO_PASSWORD` | Demo hesapların şifresi |
+| `IYZICO_API_KEY`, `IYZICO_SECRET_KEY` | iyzico sandbox anahtarları |
+
+Kalan ayarlar (`APP_ENV=production`, `APP_DEBUG=false` vb.) `Dockerfile` içindedir. Railway'in deneme planı SMTP ile e-posta göndermediği için canlıda e-posta doğrulaması kapalıdır (`EMAIL_VERIFICATION=false`) ve e-postalar günlüğe yazılır.
+
 ## Testler ve kod kontrolü
 
 ```bash

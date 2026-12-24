@@ -54,3 +54,42 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+
+  # Canlıya giden imajı kurar, boş veritabanıyla açar ve sayfaları dener.
+  image:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t algotur .
+
+      - name: Start site with an empty database
+        run: |
+          docker network create canli
+          docker run -d --name mysql --network canli -e MYSQL_ROOT_PASSWORD=gizli -e MYSQL_DATABASE=railway mysql:9 --disable-log-bin --performance_schema=0
+          docker run -d --name site --network canli --memory=512m -p 8080:8080 \
+            -e DB_URL=mysql://root:gizli@mysql:3306/railway -e DEMO_PASSWORD=DenemeSifre1 \
+            -e RAILWAY_PUBLIC_DOMAIN=algotur.example -e IYZICO_API_KEY=deneme -e IYZICO_SECRET_KEY=deneme algotur
+          for i in $(seq 120); do curl -fs localhost:8080/up >/dev/null && echo "Açılış: $((i * 3)) sn" && break; sleep 3; done
+          docker logs site 2>&1 | tail -40
+          curl -fs localhost:8080/up >/dev/null
+
+      - name: Check pages
+        run: |
+          for path in / /login /register /arama?q=ayakabi /api/v1/products /api/v1/categories /css/filament/filament/app.css; do
+            curl -s -o /tmp/page -w "%{http_code} %{time_total}s $path\n" -H 'X-Forwarded-Proto: https' -H 'X-Forwarded-Host: algotur.example' "localhost:8080$path" | tee /tmp/status
+            grep -q '^200' /tmp/status
+          done
+          curl -s -H 'X-Forwarded-Proto: https' -H 'X-Forwarded-Host: algotur.example' localhost:8080/ > /tmp/home
+          image=$(grep -o 'https://algotur.example/storage/[^"]*thumb[^"]*' /tmp/home | head -1)
+          css=$(grep -o 'https://algotur.example/build/[^"]*css' /tmp/home | head -1)
+          for url in "$image" "$css"; do echo "$url"; curl -fs -o /dev/null "localhost:8080${url#https://algotur.example}"; done
+          curl -fs -H 'Accept: application/json' -d 'email=musteri1@example.com&password=DenemeSifre1&device_name=ci' localhost:8080/api/v1/auth/login | grep -q token
+          docker top site | tee /tmp/top
+          for process in queue:work schedule:work 'frankenphp run'; do grep -q "$process" /tmp/top; done
+          docker stats --no-stream
